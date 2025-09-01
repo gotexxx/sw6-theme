@@ -1,0 +1,59 @@
+{
+  "general": {
+    "offcanvasCloseMenu": "Close",
+    "home": "Home",
+    "more": "more",
+    "social": {
+      "facebook": "https://www.facebook.com",
+      "instagram": "https://www.instagram.com"
+    },
+    "banner": {
+      "learnMore": "Learn More!",
+      "discoverNow": "discover now"
+    }
+  },
+  "header": {
+    "freeShipping": "Free shipping",
+    "fastDelivery": "Fast Delivery",
+    "freeReturn": "Free returns (30 days)",
+    "magazine": "Magazine",
+    "service": "Service",
+    "contact": "Contact"
+  },
+  "footer": {
+    "contactHeadline": "Contact",
+    "paymentHeadline": "Payments",
+    "socialMediaHeadline": "Social Media",
+    "serviceHeadline": "Service",
+    "newsletterSubscribe": "Subscribe",
+    "contactAddress": "<div>ALVI GMBH</div><div>Pfennigbreite 44</div><div>DE-37671 Höxter</div>",
+    "serviceContactText": "webshop@alvi.de",
+    "copyrightInfo": "ALVI®",
+    "excludeVatText": "All prices exclude VAT and shipping costs and, if applicable, cash on delivery fees, unless otherwise stated",
+    "includeVatText": "All prices include VAT and shipping costs and, if applicable, cash on delivery fees, unless otherwise stated"
+  },
+  "usp": {
+    "text-1": "Sicherer Babyschlaf",
+    "text-2": "Nachhaltig Produziert",
+    "text-3": "Herzensprojekte & Kooperationen",
+    "text-4": "Große Mix & Match-Auswahl"
+  },
+  "product": {
+    "configuratorGroupText": "Choose the fitting %name%:",
+    "reviewLabel": "Reviews",
+    "infoLink": "What size sleeping bag does my baby need?",
+    "customFields": {
+      "product_design": "Starry Sky"
+    },
+    "productFamily": {
+      "more": "more"
+    }
+  },
+  "listing": {
+    "sortTitleText": "Sort",
+    "titleText": "Our Selections For You!",
+    "advertisementTitle": "Baby-Mäxchen®",
+    "advertisementSubTitle": "3tlg. Starry Sky",
+    "advertisementDetails": "<div>100% Organic Cottom</div><div>Recommended by Midwives</div><div>Suitable for Summer and Winter</div>"
+  }
+}

@@ -1,0 +1,17 @@
+.scroll-up-container{
+    .scroll-up-button {
+        .btn-primary{
+            background-color: $secondary;            
+            border-radius: 50%;
+            border: none;
+            aspect-ratio: 1/1;
+            display: flex;
+            .icon{
+                color: $primary;
+                svg{
+                    top: 0;
+                }
+            }
+        }
+    }
+}

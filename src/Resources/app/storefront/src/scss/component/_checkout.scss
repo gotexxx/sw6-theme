@@ -1,0 +1,55 @@
+.cart-offcanvas {
+  .alvi-cheering-wrapper {
+    margin-bottom: 25px;
+    position: relative;
+
+    .alvi-cheering {
+      background-color: rgba(0, 225, 0, 0.05);
+      text-align: center;
+      padding: 5px 7px 5px 5px;
+      position: relative;
+      z-index: 2;
+
+      &:after {
+        background-image: url(/bundles/alvitheme/alvi-cheering.jpg);
+        background-size: cover;
+        bottom: 0;
+        content: '';
+        left: 72%;
+        position: absolute;
+        right: 0;
+        top: 0;
+        z-index: 1;
+      }
+
+    }
+
+    p {
+      margin-bottom: 0;
+      padding-right: 30%;
+    }
+
+  }
+
+
+
+}
+
+.checkout,
+.cart-offcanvas {
+
+  .btn.line-item-remove-button,
+  .btn.checkout-aside-add-promotion-button,
+  .btn.offcanvas-cart-promotion-button,
+  .btn.add-product-button {
+    background-color: var(--bs-btn-hover-bg);
+    color: var(--bs-btn-hover-color);
+
+    &:hover {
+      background-color: #768692;
+      color: #fff;
+    }
+
+  }
+
+}

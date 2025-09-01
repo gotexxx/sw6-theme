@@ -1,0 +1,27 @@
+{% sw_extends '@Storefront/storefront/page/product-detail/configurator/select.html.twig' %}
+
+{% block page_product_detail_configurator_group_select_title %}
+	{% block page_product_detail_configurator_select %}
+		<div class="input-group product-detail-select-input-group">
+			<div class="d-flex align-items-center justify-content-center">
+				{{ group.translated.name }} : 
+			</div>
+			<select name="{{ group.id }}" id="{{ group.id }}" class="form-select product-detail-configurator-select-input">
+				{% for option in group.options %}
+
+					{% set selected = false %}
+
+					{% if option.id in page.product.optionIds %}
+						{% set selected = true %}
+					{% endif %}
+
+					{% block page_product_detail_configurator_select_option %}
+						<option value="{{ option.id }}" {% if selected %} selected="selected" {% endif %}>
+							{{ option.translated.name }}
+						</option>
+					{% endblock %}
+				{% endfor %}
+			</select>
+		</div>
+	{% endblock %}
+{% endblock %}

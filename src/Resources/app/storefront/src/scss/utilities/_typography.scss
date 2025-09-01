@@ -1,0 +1,26 @@
+@mixin headlineFont($font-size: $h2-font-size) {
+  font-family: $headings-font-family;
+  @include font-size($font-size);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+h2, .h2 {
+  font-size: calc(1.7rem + 0.8vw);
+}
+
+h3, .h3 {
+  font-size: calc(1.3rem + 0.4vw);
+  line-height: 1rem;
+}
+
+@include media-breakpoint-up(xl) {
+  h2, .h2 {
+    font-size: 2.25rem;
+  }
+
+  h3, .h3 {
+    font-size: 1.6rem;
+    line-height: 2.063rem;
+  }
+}

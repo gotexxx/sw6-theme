@@ -1,0 +1,74 @@
+{% block element_alvi_groessen_rechner %}
+    <div class="alvi-groessen-tabelle"
+    >
+       {#  <button class="btn btn-light"
+                onclick="
+                if(this.parentElement.lastElementChild.style.maxHeight==''||this.parentElement.lastElementChild.style.maxHeight=='0px'){
+                    this.parentElement.lastElementChild.style.maxHeight=(this.parentElement.lastElementChild.lastElementChild.clientHeight+100)+'px';
+                }
+                else{
+                    this.parentElement.lastElementChild.style.maxHeight='0px';
+                }
+                console.log(this.parentElement.lastElementChild.lastElementChild.clientHeight)
+        ">
+            Größentabelle
+        </button>#}
+        <div
+                class="size-table-headline collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseTargetSizeTable"
+                aria-expanded="false"
+                aria-controls="collapseTargetSizeTable"
+        >
+            {{ 'customFields.custom_groessentabelle_value'|trans }}
+            {% sw_icon 'arrow-head-right' %}
+        </div>
+        <div class="table-container collapse"
+             id="collapseTargetSizeTable"
+        >
+            <p>Faustregel: Körperlänge – Kopflänge + 10 cm = ideale Mäxchen-Größe.</p>
+            <table>
+                <tr>
+                    <th>Von</th>
+                    <th>Bis</th>
+                    <th>Größe</th>
+                </tr>
+                <tr>
+                    <td>50 cm</td>
+                    <td>57 cm</td>
+                    <td>50/56</td>
+                </tr>
+                <tr>
+                    <td>55 cm</td>
+                    <td>65 cm</td>
+                    <td>56/62</td>
+                </tr>
+                <tr>
+                    <td>62 cm</td>
+                    <td>70 cm</td>
+                    <td>62/68</td>
+                </tr>
+                <tr>
+                    <td>68 cm</td>
+                    <td>76 cm</td>
+                    <td>68/74</td>
+                </tr>
+                <tr>
+                    <td>73 cm</td>
+                    <td>80 cm</td>
+                    <td>74/80</td>
+                </tr>
+                <tr>
+                    <td>77 cm</td>
+                    <td>86 cm</td>
+                    <td>80/86</td>
+                </tr>
+                <tr>
+                    <td>82 cm</td>
+                    <td>95 cm</td>
+                    <td>86/92</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,101 @@
+{% sw_extends '@Storefront/storefront/layout/navigation/flyout.html.twig' %}
+
+{% block layout_navigation_flyout_bar %}
+
+{% endblock %}
+
+{% block layout_navigation_flyout_content %}
+    {% set cF = category.translated.customFields %}
+
+    {% set mediaId1 = cF.custom_flyout_teaser_img_1 %}
+    {% set mediaId2 = cF.custom_flyout_teaser_img_2 %}
+    {% set mediaId3 = cF.custom_flyout_teaser_img_3 %}
+    {% set teaserMedias = [mediaId1, mediaId2, mediaId3]|filter(v => v) %}
+
+    {% if teaserMedias is not empty %}
+        {% set mediaCollection = searchMedia(teaserMedias, context.context) %}
+
+        {% if mediaId1 is not empty %}
+            {% set media1 = mediaCollection.get(mediaId1) %}
+        {% endif %}
+        {% if mediaId2 is not empty %}
+            {% set media2 = mediaCollection.get(mediaId2) %}
+        {% endif %}
+        {% if mediaId3 is not empty %}
+            {% set media3 = mediaCollection.get(mediaId3) %}
+        {% endif %}
+    {% endif %}
+
+    {% set navIconMediaIds = [] %}
+    {% set navIconMedias = {} %}
+
+    {% for treeItem in navigationTree.children %}
+        {% set treeItemCustomFields = treeItem.category.translated.customFields %}
+        {% set navIconId = treeItemCustomFields.custom_category_menu_icon %}
+
+        {% if navIconId is not empty %}
+            {% set navIconMediaIds = navIconMediaIds|merge([navIconId]) %}
+        {% endif %}
+
+        {% for subTreeItem in treeItem.children %}
+            {% set treeItemCustomFields = subTreeItem.category.translated.customFields %}
+            {% set navIconId = treeItemCustomFields.custom_category_menu_icon %}
+
+            {% if navIconId is not empty %}
+                {% set navIconMediaIds = navIconMediaIds|merge([navIconId]) %}
+            {% endif %}
+        {% endfor %}
+    {% endfor %}
+
+    {% if navIconMediaIds is not empty %}
+        {% set navIconCollection = searchMedia(navIconMediaIds, context.context) %}
+    {% endif %}
+
+    <div class="row navigation-flyout-content">
+        <div class="col-12">
+            <div class="navigation-flyout-wrapper">
+                <div class="navigation-flyout-category-link">
+                    {% if category.type == 'page' %}
+                        <a class="nav-link"
+                           href="{{ seoUrl('frontend.navigation.page', { navigationId: category.id }) }}"
+                           itemprop="url"
+                           title="{{ name }}">
+                            {{ name }}
+                        </a>
+                    {% endif %}
+                </div>
+                <ul class="navigation-flyout-categories is-level-0">
+                    {% sw_include '@Storefront/storefront/layout/navigation/categories.html.twig' with {
+                        navigationTree: navigationTree.children,
+                        navigationMedia: category.media,
+                        navIconCollection: navIconCollection,
+                        page: page
+                    } only %}
+                </ul>
+            </div>
+        </div>
+
+
+        <div class="col-12" style="display: none">
+            <div class="row justify-content-end">
+                {% sw_include '@Storefront/storefront/layout/navigation/flyout-teaser.html.twig' with {
+                    media: media1,
+                    title: cF.custom_flyout_teaser_title_1,
+                    link: cF.custom_flyout_teaser_link_1 ?? '#'
+                } only %}
+                {% sw_include '@Storefront/storefront/layout/navigation/flyout-teaser.html.twig' with {
+                    media: media2,
+                    title: cF.custom_flyout_teaser_title_2,
+                    link: cF.custom_flyout_teaser_link_2 ?? '#'
+                } only %}
+                {% sw_include '@Storefront/storefront/layout/navigation/flyout-teaser.html.twig' with {
+                    media: media3,
+                    title: cF.custom_flyout_teaser_title_3,
+                    link: cF.custom_flyout_teaser_link_3 ?? '#'
+                } only %}
+            </div>
+        </div>
+
+
+    </div>
+{% endblock %}

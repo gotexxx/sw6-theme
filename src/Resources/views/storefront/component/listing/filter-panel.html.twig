@@ -1,0 +1,32 @@
+{% sw_extends '@Storefront/storefront/component/listing/filter-panel.html.twig' %}
+
+{% block component_filter_panel %}
+    {{block('component_filter_panel_header')}}
+
+    {# @var listing \Shopware\Core\Framework\DataAbstractionLayer\Search\EntitySearchResult #}
+    {% block component_filter_panel_element %}
+        <div class="filter-panel{% if sidebar %} is--sidebar{% endif %}">
+            {% block component_filter_panel_items_container %}
+                <div class="filter-panel-items-container">
+                    {% block component_filter_panel_items %}
+                    
+                        {% block element_product_listing_sorting %}
+                            {% sw_include '@Storefront/storefront/component/sorting.html.twig' with {
+                                                    current: listing.sorting,
+                                                    sortings: listing.availableSortings
+                                                } %}
+                        {% endblock %}
+
+                        {{block('component_filter_panel_item_manufacturer')}}
+                        {{block('component_filter_panel_item_properties')}}
+                        {{block('component_filter_panel_item_price')}}
+                        {{block('component_filter_panel_item_rating_select')}}
+                        {{block('component_filter_panel_item_shipping_free')}}
+                    {% endblock %}
+                </div>
+            {% endblock %}
+
+            {{block('component_filter_panel_active_container')}}
+        </div>
+     {% endblock %}
+{% endblock %}

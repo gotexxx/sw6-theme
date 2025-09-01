@@ -1,0 +1,25 @@
+{% block tree_item %}
+    <div
+            {% if level == 0 %}
+                class="footer-column footer-tree-item level-0"
+            {% else %}
+                class="footer-tree-item level-{{ level }}"
+            {% endif %}
+    >
+        <a
+                class="footer-tree-link"
+                href="{{ seoUrl('frontend.navigation.page', { navigationId: treeItem.category.id }) }}"
+        >
+            {{ treeItem.category.name }}
+        </a>
+        {% if level < maxLevel %}
+            {% for child in treeItem.children %}
+                {% sw_include '@Storefront/storefront/layout/footer/footer-tree-item.html.twig' with{
+                    level: level+1,
+                    maxLevel: maxLevel,
+                    treeItem: child
+                } %}
+            {% endfor %}
+        {% endif %}
+    </div>
+{% endblock %}

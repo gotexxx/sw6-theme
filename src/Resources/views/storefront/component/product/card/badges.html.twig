@@ -1,0 +1,56 @@
+{% sw_extends '@Storefront/storefront/component/product/card/badges.html.twig' %}
+
+{% block component_product_badges %}
+    <div class="product-badges">
+        {% block component_product_badges_product_class %}
+            {% set productClass = null %}
+            {% for property in product.properties %}
+                {% if property.name == "Standard" or property.name == "Komfort" or property.name == "Premium" %}
+                    {% set productClass = property %}
+                {% endif %}
+            {% endfor %}
+
+            {% if productClass %}
+                <div class="badge badge-product-class"
+                        {% if productClass.colorHexCode %}
+                            style="--_blobColor: {{ productClass.colorHexCode }}"
+                        {% endif %}
+                >
+                    {{ productClass.translated.name }}
+                </div>
+            {% endif %}
+        {% endblock %}
+        {% block component_product_badges_discount %}
+            {% set price = product.calculatedPrice %}
+            {% if product.calculatedPrices.count > 0 %}
+                {% set price = product.calculatedPrices.last %}
+            {% endif %}
+
+            {% set listPrice = price.listPrice.percentage > 0 || product.calculatedCheapestPrice.listPrice.percentage > 0 %}
+            {% set hasRange = product.calculatedPrices.count > 1 %}
+
+            {% set displayParent = product.variantListingConfig.displayParent and product.parentId === null %}
+            {% if displayParent %}
+                {% set displayFromVariants = displayParent and price.unitPrice !== product.calculatedCheapestPrice.unitPrice %}
+            {% endif %}
+
+            {% if listPrice and not hasRange and not displayFromVariants %}
+                <div class="badge bg-danger badge-discount">
+                    <span>SALE</span>
+                </div>
+            {% endif %}
+        {% endblock %}
+
+        {% block component_product_badges_topseller %}
+            {{ parent() }}
+        {% endblock %}
+
+        {% block component_product_badges_new %}
+            {% if product.isNew %}
+                <div class="badge bg-success badge-new">
+                    <span>{{ 'listing.boxLabelNew'|trans|sw_sanitize }}</span>
+                </div>
+            {% endif %}
+        {% endblock %}
+    </div>
+{% endblock %}

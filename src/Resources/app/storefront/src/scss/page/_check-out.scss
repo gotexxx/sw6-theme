@@ -1,0 +1,73 @@
+.checkout-container {
+
+    .card, .form-control, select {
+        background: none;
+    }
+    
+    .login-submit {
+        .btn-primary {
+            width: 160px;
+        }
+    }
+
+    .register-submit{
+        width: auto;
+        float: right;
+        .btn-primary {
+            width: 160px;
+        }
+    }
+
+    .login-submit, .register-submit, .card-actions, .checkout-aside-action {
+        .btn {
+            border: none;
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
+            background-color: transparent;
+            font-size: $font-size-2xl;
+            transition: background .2s;
+        }
+    }
+
+    .btn-primary {
+        background-image: url('data:image/svg+xml,<svg width="256" height="59" viewBox="0 0 256 59" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 23.3884C0 12.7346 8.3514 3.96391 18.996 3.52013C42.1732 2.55386 84.5659 1.00665 134.982 0.186532C183.341 -0.600118 218.781 1.26352 238.398 2.75173C248.471 3.5159 256 11.9625 256 22.0646V36.8359C256 47.6333 247.464 56.477 236.671 56.786C208.107 57.6037 154.32 59 120.087 59C87.299 59 43.8333 57.7191 19.1978 56.8924C8.46097 56.5322 0 47.7147 0 36.9719V23.3884Z" fill="%23768692"/></svg>');
+        color: white;
+
+        &:hover {
+            background-image: url('data:image/svg+xml,<svg width="256" height="59" viewBox="0 0 256 59" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 23.3884C0 12.7346 8.3514 3.96391 18.996 3.52013C42.1732 2.55386 84.5659 1.00665 134.982 0.186532C183.341 -0.600118 218.781 1.26352 238.398 2.75173C248.471 3.5159 256 11.9625 256 22.0646V36.8359C256 47.6333 247.464 56.477 236.671 56.786C208.107 57.6037 154.32 59 120.087 59C87.299 59 43.8333 57.7191 19.1978 56.8924C8.46097 56.5322 0 47.7147 0 36.9719V23.3884Z" fill="%239CAFB8"/></svg>')
+        }
+
+        &:active {
+            color: white;
+            background-color: transparent;
+        }
+    }
+
+    .card-actions {
+        .btn-light {
+            background-image: url('data:image/svg+xml,<svg width="358" height="59" viewBox="0 0 358 59" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 23.6636C0 12.8986 8.48133 4.07469 19.2412 3.74233C49.4676 2.80869 112.562 1.07293 188.764 0.186532C261.996 -0.665331 314.045 1.59072 339.749 3.11237C350.098 3.72501 358 12.3246 358 22.6916V36.6591C358 47.527 349.35 56.403 338.484 56.6304C301.198 57.4109 219.006 59 167.935 59C118.565 59 51.8843 57.515 19.4017 56.711C8.57623 56.4431 0 47.5861 0 36.7573V23.6636Z" fill="%23DDE6E8"/></svg>');
+            color: black;
+            font-size: $font-size-xl;
+            width: 250px;
+    
+            &:hover {
+                color: white;
+                background-image: url('data:image/svg+xml,<svg width="358" height="59" viewBox="0 0 358 59" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 23.6636C0 12.8986 8.48133 4.07469 19.2412 3.74233C49.4676 2.80869 112.562 1.07293 188.764 0.186532C261.996 -0.665331 314.045 1.59072 339.749 3.11237C350.098 3.72501 358 12.3246 358 22.6916V36.6591C358 47.527 349.35 56.403 338.484 56.6304C301.198 57.4109 219.006 59 167.935 59C118.565 59 51.8843 57.515 19.4017 56.711C8.57623 56.4431 0 47.5861 0 36.7573V23.6636Z" fill="%239CAFB8"/></svg>');
+            }
+    
+            &:active {
+                color: white;
+                background-color: transparent;
+            }
+        }
+    }
+
+    .payment-method {
+        background: none;
+    }
+    
+    .product-wishlist {
+        position: relative;
+        margin-top: 10px;
+    }
+}

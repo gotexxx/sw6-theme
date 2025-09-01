@@ -1,0 +1,18 @@
+{% sw_extends '@Storefront/storefront/element/cms-element-alpha-horizontal-slider.html.twig' %}
+
+{% block alpha_horizontal_slider_controls_items %}
+    <button class="base-slider-controls-prev product-slider-controls-prev{% if sliderConfig.border.value %} has-border{% endif %}">
+        {% block element_product_slider_controls_items_prev_icon %}
+            {% sw_icon 'left-arrow' style{
+                'namespace': 'AlviTheme'
+            } %}
+        {% endblock %}
+    </button>
+    <button class="base-slider-controls-next product-slider-controls-next{% if sliderConfig.border.value %} has-border{% endif %}">
+        {% block element_product_slider_controls_items_next_icon %}
+            {% sw_icon 'right-arrow' style{
+                'namespace': 'AlviTheme'
+            } %}
+        {% endblock %}
+    </button>
+{% endblock %}

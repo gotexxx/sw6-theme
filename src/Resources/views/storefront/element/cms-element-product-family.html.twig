@@ -1,0 +1,89 @@
+{% block cms_element_product_family %}
+    {% if product.extensions.productFamily %}
+        {% set familyProductCount = product.extensions.productFamily|length %}
+        {% set familyProductCountMax = 4 %}
+        {% set familyProductCountPlus = max(0, familyProductCount - familyProductCountMax) %}
+        {% set familyProductCountToShow = showAll ? product.extensions.productFamily : product.extensions.productFamily|slice(0, familyProductCountMax) %}
+        <div class="product-family">
+            {% set currentVariant = product.optionIds[0] %}
+            {% set familyProductChildIds = product.extensions.productFamilyChildren %}
+            {% for familyProduct in familyProductCountToShow %}
+                {% set displayedId = familyProductChildIds[familyProduct.id][currentVariant] %}
+                {% if not displayedId %}
+                    {% set displayedId = familyProduct.id %}
+                {% endif %}
+                {# { productId: familyProductChildIds[familyProduct.id][currentVariant] }  #}
+                {% if linkToDetail %}
+                    <a class="product-family-preview{% if familyProduct.id in [product.id, product.parentId] %} is--active{% endif %}"
+                       href="{{ seoUrl('frontend.detail.page', { productId: displayedId }) }}">
+                        {% set media = null %}
+                        {% for property in familyProduct.properties.elements %}
+                            {% if property.groupId == '88937a7813c64c0687f65cf11389fea7' %}
+                                {% set media = property.media %}
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if media %}
+                            {% sw_thumbnails 'design-preview-thumbnail' with {
+                                media: media,
+                                sizes: {
+                                    default: '140px'
+                                },
+                                attributes: {
+                                    alt: familyProduct.name
+                                }
+                            } %}
+                        {% else %}
+                            {% sw_thumbnails 'design-preview-thumbnail' with {
+                                media: familyProduct.cover.media,
+                                sizes: {
+                                    default: '140px'
+                                },
+                                attributes: {
+                                    alt: familyProduct.name
+                                }
+                            } %}
+                        {% endif %}
+
+                    </a>
+                {% else %}
+                    <div class="product-family-preview{% if familyProduct.id in [product.id, product.parentId] %} is--active{% endif %}">
+                        {% set media = null %}
+                        {% for property in familyProduct.properties.elements %}
+                            {% if property.groupId == '88937a7813c64c0687f65cf11389fea7' %}
+                                {% set media = property.media %}
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if media %}
+                            {% sw_thumbnails 'design-preview-thumbnail' with {
+                                media: media,
+                                sizes: {
+                                    default: '140px'
+                                },
+                                attributes: {
+                                    alt: familyProduct.name
+                                }
+                            } %}
+                        {% else %}
+                            {% sw_thumbnails 'design-preview-thumbnail' with {
+                                media: familyProduct.cover.media,
+                                sizes: {
+                                    default: '140px'
+                                },
+                                attributes: {
+                                    alt: familyProduct.name
+                                }
+                            } %}
+                        {% endif %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+            {% if familyProductCountPlus > 0 and not showAll %}
+                <small class="product-family-plus">+
+                    {{ familyProductCountPlus }}
+                    {{ 'product.productFamily.more'|trans|sw_sanitize }}</small>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock %}

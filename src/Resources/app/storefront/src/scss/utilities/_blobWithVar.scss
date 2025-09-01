@@ -1,0 +1,49 @@
+@mixin blobWithVar($color: #C9B8A4, $hover: false) {
+  position: relative;
+  isolation: isolate;
+
+  background-color: unset;
+  --extra-padding: 10px;
+
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--extra-padding) / -2);
+    left: 0;
+    width: 100%;
+    height: calc(100% + var(--extra-padding));
+    z-index: -1;
+  }
+
+  &::before {
+    mask-image: url('data:image/svg+xml,<svg width="126" height="61" preserveAspectRatio="none" viewBox="0 0 126 61" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M124.371 41.2977C123.932 51.5102 115.873 59.7196 105.658 60.0858C93.9309 60.5062 77.3017 60.8969 58.346 60.7361C39.76 60.5783 25.1945 58.8734 15.289 57.2121C6.31138 55.7064 0.464674 47.6029 0.855663 38.5082L1.66674 19.6422C2.11866 9.13015 10.6307 0.769524 21.1515 0.633748C35.4237 0.44956 54.8363 0.358985 68.1105 0.929655C80.4083 1.45835 95.7879 2.9136 107.586 4.17197C117.934 5.27579 125.533 14.2736 125.086 24.6715L124.371 41.2977Z" fill="%23000000"/></svg>');
+    mask-repeat: no-repeat;
+    mask-size: 100% 100%;
+    height: calc(100% + (var(--extra-padding) * 1.8));
+    top: calc(var(--extra-padding) / -2 * 1.8);
+    background-color: hsl(from $color h s l / 60%);
+  }
+
+  &::after {
+    mask-image: url('data:image/svg+xml,<svg width="117" height="53" preserveAspectRatio="none" viewBox="0 0 117 53" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 22.42C0 12.1247 7.81118 3.5385 18.0808 2.81216C29.0874 2.0337 44.3508 1.12681 61.6909 0.582858C78.558 0.0537388 91.9865 0.88508 101.386 1.89154C110.602 2.87834 117 10.8168 117 20.0855V31.1505C117 41.7192 108.785 50.4605 98.2297 50.9915C84.8473 51.6646 67.1285 52.4185 54.8836 52.4185C43.6062 52.4185 29.565 51.7791 18.508 51.1521C8.06026 50.5597 0 41.8682 0 31.4037V22.42Z" fill="%23000000"/></svg>');
+    mask-repeat: no-repeat;
+    mask-size: 100% 100%;
+    background-color: $color;
+  }
+
+  @if $hover {
+    &::before, &::after {
+      transition: all .2s;
+    }
+    &:hover {
+      &::before {
+        transform: rotate(-1deg);
+        background-color: hsl(from $color h s calc(l + 10));
+      }
+      &::after {
+        transform: rotate(1deg);
+        background-color: hsl(from $color h s calc(l - 5));
+      }
+    }
+  }
+}

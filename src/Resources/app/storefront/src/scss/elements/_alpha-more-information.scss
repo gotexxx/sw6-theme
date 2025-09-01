@@ -1,0 +1,36 @@
+.more-information {
+    .cms-section-default {
+        border-radius: $card-border-radius;
+        background-color: $secondary;
+        padding: $card-border-radius * 2;
+    }
+
+    @include media-breakpoint-down(md) {
+        .cms-section-default {
+            width: 100%;
+            border-radius: 0;
+            padding-block: $card-border-radius * 2;
+            padding-inline: $card-border-radius / 2;
+            margin: 0;
+            max-width: 100%;
+
+            .row {
+                --bs-gutter-y: 40px;
+            }
+        }
+    }
+
+    .cms-element-image {
+        border-radius: $card-border-radius;
+        overflow: hidden;
+    }
+
+    .cms-block-center-text .cms-element-text {
+        padding: 0;
+        font-weight: 300;
+    }
+
+    .cms-block.pos-0 .cms-block-container {
+        margin-bottom: $gap * 2;
+    }
+}

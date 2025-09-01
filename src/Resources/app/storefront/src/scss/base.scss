@@ -1,0 +1,76 @@
+@import './fonts.scss';
+@import './variables.scss';
+@import './utilities/break-out';
+@import './utilities/border';
+@import './utilities/background';
+@import './utilities/typography';
+@import './utilities/blob';
+@import './utilities/scrollbar';
+@import "./utilities/blobWithVar";
+
+// Page
+@import './page/account/order-detail';
+@import './page/about-us';
+@import './page/home';
+@import './page/product-detail';
+@import './page/product-listing';
+@import './page/check-out';
+
+// Components
+@import './component/accordion';
+@import './component/breadcrumb';
+@import './component/product-slider';
+@import './component/cookies';
+@import './component/checkout';
+@import './component/navigation';
+@import './component/footer';
+@import './component/header';
+@import './component/button';
+@import './component/product-listing';
+@import './component/cms-section';
+@import './component/scroll-up';
+@import './component/pagination';
+@import "./component/alvi-groessen-tabelle";
+@import "./component/squarelovin-media";
+
+// Elements
+@import './elements/alpha-banner';
+@import './elements/alpha-dots';
+@import './elements/alpha-hero';
+@import './elements/alpha-category-slider';
+@import './elements/alpha-selling-points';
+@import './elements/alpha-more-information';
+@import './elements/alpha-newsletter';
+@import './elements/alpha-our-badges';
+@import './elements/alpha-our-collection';
+@import './elements/cms-element-buy-box';
+@import "elements/alpha-ueber-uns-tabs";
+@import "./elements/cms_sections";
+@import "elements/text-slider";
+
+
+/* fix this */
+@media screen and (max-width: 690px) {
+  .icon-5x {
+    height: 60px;
+  }
+}
+
+/* why is there an emtpy svg that creates empty space? */
+header > svg {
+  display: none;
+}
+
+main.content-main > .container-main {
+  padding-top: 0;
+}
+
+/* fix this */
+
+#footerColumns .flex-column img.membership {
+  max-width: 200px;
+}
+
+#page-top{
+  background-color: #fff;
+}

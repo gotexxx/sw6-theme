@@ -1,0 +1,8 @@
+{% sw_extends '@Storefront/storefront/component/pagination.html.twig' %}
+{% block component_pagination %}
+	<ul class="pagination">
+		{{block('component_pagination_prev')}}
+		{{block('component_pagination_loop')}}
+		{{block('component_pagination_next')}}
+	</ul>
+{% endblock %}

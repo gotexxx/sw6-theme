@@ -1,0 +1,29 @@
+{% sw_extends '@Storefront/storefront/element/cms-element-sidebar-filter.html.twig' %}
+
+{% block element_sidebar_filter %}
+	{# Use values from cms data if context is a cmsPage, otherwise `listing` and `sidebar` must be set manually #}
+	{% if cmsPage is defined %}
+		{% set config = element.fieldConfig.elements %}
+		{% set slot = cmsPage.getFirstElementOfType('product-listing') %}
+		{% set listing = slot.data.listing %}
+		{% set sidebar = block.sectionPosition == 'sidebar' %}
+	{% endif %}
+
+	{% if listing.aggregations.elements|length > 0 %}
+		<div class="cms-element-sidebar-filter settings-container">
+			<div class="d-flex align-items-center justify-content-center gap-3">
+				{% block element_product_listing_filter_button %}
+					<button class="btn btn-outline-primary filter-panel-wrapper-toggle" type="button" data-off-canvas-filter="true" aria-haspopup="true" aria-expanded="false" aria-label="{{ 'general.menuLink'|trans }}">
+						{% block element_product_listing_filter_button_icon %}
+							<img src="{{ asset('bundles/alvitheme/filter.svg') }}" alt="{{ 'general.menuLink'|trans }}" height="35px">
+						{% endblock %}
+
+						{{ 'listing.filterTitleText'|trans }}
+					</button>
+				{% endblock %}
+			</div>
+
+			{{block('element_sidebar_filter_panel')}}
+		</div>
+	{% endif %}
+{% endblock %}

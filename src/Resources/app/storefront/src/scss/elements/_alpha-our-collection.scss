@@ -1,0 +1,22 @@
+.our-collection {
+    background-color: #E9FAFF;
+    .cms-block {
+        overflow: visible;
+
+        .cms-block-background {
+            height: 145%;
+            top: -55px;
+            mix-blend-mode: multiply;
+        }
+
+        @include media-breakpoint-down(md) {
+            .cms-block-background {
+                width: auto;
+            }
+        }
+
+        .cms-element-text {
+            justify-content: center;
+        }
+    }
+}

@@ -1,0 +1,49 @@
+{% block tog_table %}
+    {% if isRelevantSleepingBag and tog in togMedia|keys %}
+        {% set additionalMedia = {
+            'Body kurzarm' : '018fa5d3df49740298848af0f9202803',
+            'Body langarm' : '018fa5d3df49740298848af10f031707',
+            'Schlafanzug' : '01956febb851721ab8effdecebbe2a63',
+            'Innensack' : '018fa5d3df457d0eaf6c281b96ca7a0b'
+
+        } %}
+        <div
+                class="tog-table-headline collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseTargetTogBagTable"
+                aria-expanded="false"
+                aria-controls="collapseTargetTogBagTable"
+        >
+            {{ 'product.description.togTable'|trans }}
+            {% sw_icon 'arrow-head-right' %}
+        </div>
+        {% if togMedia[tog] %}
+            {% set mediaIds = ['018fa5d3df49740298848af0f9202803','018fa5d3df49740298848af10f031707',
+                '01956febb851721ab8effdecebbe2a63','018fa5d3df457d0eaf6c281b96ca7a0b',togMedia[tog]] %}
+            <div class="table-container collapse"
+                 id="collapseTargetTogBagTable">
+                {% set mediaCollection = searchMedia(mediaIds, context.context) %}
+                {% set media = mediaCollection.get(togMedia[tog]) %}
+                <div class="tog-img">
+                    {% sw_thumbnails 'tog-table' with {
+                        media: media
+                    } %}
+                </div>
+                <div class="tog-legend">
+                    {% for key in additionalMedia|keys %}
+                        <div class="legend-item">
+                            <div>
+                                {% sw_thumbnails 'tog-table' with {
+                                    media: mediaCollection.get(additionalMedia[key])
+                                } %}
+                            </div>
+                            <span>
+                                {{ key }}
+                            </span>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    {% endif %}
+{% endblock %}

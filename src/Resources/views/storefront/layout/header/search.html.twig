@@ -1,0 +1,32 @@
+{% sw_extends '@Storefront/storefront/layout/header/search.html.twig' %}
+
+
+{% block layout_header_search %}
+    {{ block('layout_header_search_form') }}
+{% endblock %}
+
+{% block layout_header_search_input %}
+    <input
+            type="search"
+            id="header-main-search-input"
+            name="search"
+            class="form-control header-search-input"
+            autocomplete="off"
+            autocapitalize="off"
+            placeholder="{{ 'header.searchPlaceholder'|trans|striptags }}"
+            aria-label="{{ 'header.searchPlaceholder'|trans|striptags }}"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-controls="search-suggest-listbox"
+            aria-expanded="false"
+{#            aria-describedby="search-suggest-result-info"#}
+            value="{{ page.searchTerm }}">
+{% endblock %}
+
+{% block layout_header_search_button %}
+    <button type="submit" class="btn header-search-btn" aria-label="{{ 'header.searchButton'|trans|striptags }}">
+		<span class="header-search-icon">
+			<img alt="" role="presentation" src="{{ asset('bundles/alvitheme/search.svg', 'asset') }}">
+		</span>
+    </button>
+{% endblock %}

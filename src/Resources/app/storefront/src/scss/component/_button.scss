@@ -1,0 +1,40 @@
+a[class]:hover {
+  text-decoration: none;
+}
+
+.btn {
+  --bs-btn-font-size: 1.65rem;
+  --bs-border-width: 0;
+  --bs-btn-padding-y: 8px;
+}
+
+.btn-buy, .btn-detail, .product-button-detail, .btn-primary {
+  --bs-btn-color: white;
+  --bs-btn-hover-color: white;
+  --bs-btn-active-color: white;
+  --bs-btn-bg: transparent;
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-active-bg: transparent;
+  --extra-padding: 0px;
+
+  overflow: clip !important;
+  overflow-clip-margin: 30px;
+
+  padding-top: 15px;
+  padding-bottom: 15px;
+
+  @include blob(#586874, true);
+}
+
+.product-button-detail:focus-visible {
+  box-shadow: rgb(108, 128, 133) 0px 0px 0px 3.2px;
+}
+
+.btn-detail {
+  --bs-btn-padding-y: 4px;
+}
+
+
+.btn-buy, .btn-primary {
+  --extra-padding: 4px;
+}

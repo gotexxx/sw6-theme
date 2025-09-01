@@ -1,0 +1,61 @@
+{% sw_extends '@Storefront/storefront/element/cms-element-alpha-category-slider.html.twig' %}
+
+{% block sw_cms_element_alpha_category_slider_inner %}
+
+    {# initial ID array #}
+    {% set pictogramIds = [] %}
+    {% set mediaCollection = false %}
+
+    {% for category in element.data.categories.elements %}
+        {# simplify ID access #}
+        {% set pictogramId = category.translated.customFields.custom_category_pictogram %}
+
+        {% if pictogramId %}
+            {# merge IDs to a single array #}
+            {% set pictogramIds = pictogramIds|merge([pictogramId]) %}
+        {% endif %}
+    {% endfor %}
+
+    {% if pictogramIds | length > 0 %}
+        {# do a single fetch from database #}
+        {% set mediaCollection = searchMedia(pictogramIds, context.context) %}
+    {% endif %}
+
+    {{ parent() }}
+
+{% endblock %}
+
+{% block sw_cms_element_alpha_horizontal_slider_item_wrapper %}
+    {% if mediaCollection %}
+        {# simplify ID access #}
+        {% set pictogramId = item.translated.customFields.custom_category_pictogram %}
+
+        {# get access to media of product #}
+        {% set pictogram = mediaCollection.get(pictogramId) %}
+
+        {% if pictogram %}
+            {{ item.setMedia(pictogram) }}
+        {% endif %}
+    {% endif %}
+
+    {{ parent() }}
+{% endblock %}
+
+
+
+{% block element_product_slider_controls_items %}
+    <button class="base-slider-controls-prev product-slider-controls-prev{% if sliderConfig.border.value %} has-border{% endif %}">
+        {% block element_product_slider_controls_items_prev_icon %}
+            {% sw_icon 'left-arrow' style{
+                'namespace': 'AlviTheme'
+            } %}
+        {% endblock %}
+    </button>
+    <button class="base-slider-controls-next product-slider-controls-next{% if sliderConfig.border.value %} has-border{% endif %}">
+        {% block element_product_slider_controls_items_next_icon %}
+            {% sw_icon 'right-arrow' style{
+                'namespace': 'AlviTheme'
+            } %}
+        {% endblock %}
+    </button>
+{% endblock %}

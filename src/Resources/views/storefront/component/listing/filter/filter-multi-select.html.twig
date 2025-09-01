@@ -1,0 +1,31 @@
+{% sw_extends '@Storefront/storefront/component/listing/filter/filter-multi-select.html.twig' %}
+
+{% block component_filter_multi_select %}
+<div class="filter-multi-select filter-multi-select-{{ name }} filter-panel-item d-grid"
+         data-{{ pluginSelector }}="true"
+         data-{{ pluginSelector }}-options='{{ dataPluginSelectorOptions|json_encode }}'>
+
+        {% block component_filter_multi_select_toggle %}
+            <button class="filter-panel-item-toggle btn"
+                    aria-expanded="false"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#{{ filterItemId }}">
+                <div>
+                    {{block('component_filter_multi_select_display_name')}}
+                    {{block('component_filter_multi_select_count')}}
+                </div>
+
+                {% block component_filter_multi_select_toggle_icon %}
+                    <img src="{{ asset('bundles/alvitheme/arrowdown.svg') }}" alt="arrow-down">
+                {% endblock %}
+            </button>
+        {% endblock %}
+
+        {% block component_filter_multi_select_dropdown %}
+            <div class="filter-multi-select-dropdown filter-panel-item-dropdown collapse"
+                 id="{{ filterItemId }}">
+                {{block('component_filter_multi_select_list')}}
+            </div>
+        {% endblock %}
+    </div>
+{% endblock %}

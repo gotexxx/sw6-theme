@@ -1,0 +1,84 @@
+{% block component_product_description_container %}
+    <div class="product-detail-description tab-pane-container">
+        {% block component_product_description_title %}
+            <div class="h3 product-detail-description-title">
+                {{ 'detail.descriptionTitle'|trans|sw_sanitize }} "{{ product.translated.name }}"
+            </div>
+        {% endblock %}
+
+        {% block component_product_description_content %}
+            {% block component_product_description_content_text %}
+                <div class="product-detail-description-text"
+                     itemprop="description">
+                    {{ product.translated.description|raw }}
+                </div>
+            {% endblock %}
+            {% if product.customFields["custom_size_chart_value"] %}
+                {% set template = '@Storefront/storefront/component/buy-widget/groessentabelle-' ~ product.customFields["custom_size_chart_value"] ~ '.html.twig' %}
+                {% sw_include template ignore missing %}
+            {% endif %}
+
+            {% set relevantSleepingBagProductGroups = [
+                'fc89fe68d4b546ccbf8c14ccbab77eb6',
+                '453364a65c2a4ab997977bd34f26520b',
+                'b3245bbc557d440eb9aeffab38f3d799',
+                '790cba88173549abb1e09cd47de26f69',
+                'c21d1ced078b4ffe92c06f0a089959e6',
+                '76146cdce692425b9c6d2628ea6baffb',
+                'ea0d90bb056146d38e3c49d1188cb070'
+            ] %}
+            {% set overallGroup = '170e8e8269c94d77a717264bd0877c98' %}
+            {% set togValues = {
+                '24156fe75c944b22bf3ae39f248ae694' : '2.0',
+                '67395d73a6a6401084f2798e277ef1bd' : '0.5',
+                '85abf0ebd1f0400e8cf3492b3855b3ce' : '2.0',
+                '88672a760fc34aa9ac28bf346a2bfc85' : '3.0',
+                '938d873164134488af4690d3358b2748' : '1.0',
+                'a1f9280d3fb74d5eae2ed30e7e8eb10a' : '3.5',
+                'a2615370ee4e41fe95da5dee6b4802c0' : '2.5',
+                'a2b80a271ad44edcb9dc60a339bad91e' : '1.5',
+                'd159558cf2d34f008743d4c8736f9640' : '1.0',
+                'd6af32b4f27c437ebcdb3fb47c37855b' : '3.0'
+            } %}
+
+            {% set overallTogMedia = {
+                '0.5':'01955ba312f676228ebb0ee3108f52a1',
+                '1.0':'01955ba312f676228ebb0ee3108f52a1',
+                '1.5':'01955ba312fa7dcbb8df8a2999b07f7c',
+                '2.0':'01955ba312fb79768b776cc8d101fde7',
+                '2.5':'01955ba312fe71c7a511102f42c59e11'
+            } %}
+            {% set sleepingBagTogMedia = {
+                '0.5':'01955ba312f8713d99e62d7d1ffc51bb',
+                '1.0':'01955ba312f97947a715fbb060f67cb6',
+                '2.0':'01955ba312fa7dcbb8df8a2a21a1138e',
+                '2.5':'01955ba312fc7586884c6c1477be08fa',
+                '3.0':'01955ba312fe71c7a51110308e0888d0',
+                '3.5':'01955ba312fe71c7a51110316e909313'
+            } %}
+
+            {% set isRelevantSleepingBag = false %}
+            {% for group in relevantSleepingBagProductGroups %}
+                {% if group in product.propertyIds %}
+                    {% set isRelevantSleepingBag = true %}
+                {% endif %}
+            {% endfor %}
+
+            {% set tog = 0 %}
+            {% for propertyId in product.propertyIds %}
+                {% if propertyId in togValues|keys %}
+                    {% set tog = togValues[propertyId] %}
+                {% endif %}
+            {% endfor %}
+
+            {% sw_include '@Storefront/storefront/component/product/tog-table.html.twig' with {
+                isRelevantSleepingBag: isRelevantSleepingBag,
+                togMedia: sleepingBagTogMedia
+            } %}
+            {% sw_include '@Storefront/storefront/component/product/tog-table.html.twig' with {
+                isRelevantSleepingBag: overallGroup in product.propertyIds,
+                togMedia: overallTogMedia
+            } %}
+        {% endblock %}
+    </div>
+{% endblock %}

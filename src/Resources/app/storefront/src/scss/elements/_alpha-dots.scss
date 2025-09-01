@@ -1,0 +1,70 @@
+
+.alpha-dots-container {
+  .alpha-dots-slider-elements {
+    grid-auto-columns: max(320px, 55%);
+    scroll-snap-type: inline;
+  }
+}
+
+
+.alpha-dots-image-container {
+  border-radius: $card-border-radius;
+
+  .alpha-dots-image {
+    height: unset;
+
+    .alpha-dots-image-cover {
+      border-radius: $card-border-radius;
+    }
+
+    .alpha-image-dot {
+      background-color: unset;
+      width: 100px;
+      height: 100px;
+      border-radius: unset;
+
+      &::before {
+        background-color: #00000060;
+        width: 40px;
+        height: 40px;
+        mask-image: url('data:image/svg+xml,<svg width="41" height="41" viewBox="0 0 41 41" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M39.5455 20.2129C39.5455 29.9076 32.7931 38.2067 23.2707 39.1185C21.9274 39.2471 20.5325 39.3647 19.0966 39.4661C17.3326 39.5906 15.6809 39.6165 14.1471 39.5706C5.971 39.3256 1.00003 31.7143 1.00003 23.0583C1.00003 11.4088 9.56963 1.17085 21.0097 1.04911C21.185 1.04725 21.3572 1.0463 21.526 1.0463C21.8094 1.0463 22.0984 1.04897 22.3923 1.05415C32.2711 1.22807 39.5455 10.1054 39.5455 20.2129Z" fill="black" fill-opacity="0.5" stroke="white" stroke-width="2"/><path d="M26.3548 20.2867C26.3548 23.3301 24.2304 25.967 21.2009 26.257C20.7956 26.2958 20.3747 26.3313 19.9412 26.3619C19.4018 26.4 18.8963 26.408 18.4263 26.3939C15.7447 26.3135 14.1911 23.8232 14.1911 21.1403C14.1911 17.5133 16.864 14.2762 20.4908 14.2376C20.5444 14.237 20.5972 14.2367 20.6489 14.2367C20.7358 14.2367 20.8243 14.2376 20.9141 14.2391C24.0744 14.2948 26.3548 17.126 26.3548 20.2867Z" fill="white"/></svg>');
+        mask-size: 90% 90%;
+        mask-repeat: no-repeat;
+        mask-position: center;
+      }
+
+      &::after {
+        background-color: #FFFFFF;
+      }
+
+      &:hover::before {
+        mask-size: 80% 80%;
+        background-color: #000000;
+      }
+    }
+
+    .alpha-product-info-box {
+      width: 220px;
+      border-radius: $card-border-radius / 2;
+      padding: $card-border-radius / 2;
+
+      .info-box-name {
+        margin-bottom: 20px;
+      }
+
+      .info-box-name, .info-box-price {
+        position: relative;
+        font-size: $font-size-lg;
+        line-height: $line-height-base;
+        text-align: center;
+        -webkit-text-fill-color: $primary;
+        font-family: $display-font-family;
+      }
+
+      .product-price-unit {
+        height: auto;
+        text-align: center;
+      }
+    }
+  }
+}

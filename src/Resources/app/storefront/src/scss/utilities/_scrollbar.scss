@@ -1,0 +1,23 @@
+@mixin scrollbar($color: $buy-btn-bg) {
+  ::-webkit-scrollbar {
+    height: 30px;
+  }
+  ::-webkit-scrollbar-track {
+    cursor: pointer;
+    background: linear-gradient(0deg, transparent 45%, lighten($color, 25%) 45%, lighten($color, 25%) 55%, transparent 55%);
+  }
+  ::-webkit-scrollbar-thumb {
+    cursor: grab;
+    background: linear-gradient(0deg, transparent 45%, $color 45%, $color 55%, transparent 55%);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(0deg, transparent 45%, $color 45%, $color 55%, transparent 55%);
+  }
+
+  @-moz-document url-prefix() {
+    * {
+      scrollbar-width: thin;
+    }
+  }
+
+}

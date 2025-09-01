@@ -1,0 +1,130 @@
+{% sw_extends '@Storefront/storefront/component/buy-widget/buy-widget.html.twig' %}
+
+{% block buy_widget_buy_container %}
+    <div itemprop="offers" itemscope
+         itemtype="{% if product.calculatedPrices|length > 1 %}http://schema.org/AggregateOffer{% else %}http://schema.org/Offer{% endif %}">
+        {% block buy_widget_data %}
+            {{ block('buy_widget_data_rich_snippet_url') }}
+            {{ block('buy_widget_data_rich_snippet_price_range') }}
+            {{ block('buy_widget_data_rich_snippet_price_currency') }}
+            {{ block('buy_widget_price') }}
+
+            {% block buy_widget_reviews %}
+                {% if product.ratingAverage > 0 and totalReviews > 0 and config('core.listing.showReview') %}
+
+                    {% if remoteClickOptions is not defined %}
+                        {% set remoteClickOptions = {
+                            selector: '#review-tab-' ~ product.id,
+                            scrollToElement: true,
+                            excludedViewports: ['XS']
+                        } %}
+                    {% endif %}
+
+                    {% if reviewTabHref is not defined %}
+                        {% set reviewTabHref = '#review-tab-' ~ product.id ~ '-pane' %}
+                    {% endif %}
+
+                    <div class="product-detail-reviews d-flex justify-content-center justify-content-md-start">
+                        <div>
+                            <span class="product-detail-reviews-title">
+                            {{ 'product.reviewLabel'|trans|sw_sanitize }}
+                            </span>
+                            {% sw_include '@Storefront/storefront/component/review/rating.html.twig' with {
+                                points: product.ratingAverage,
+                                style: 'text-primary'
+                            } %}
+                        </div>
+                    </div>
+                {% endif %}
+            {% endblock %}
+
+            {% block buy_widget_info_link %}
+                {#                <div class="d-flex flex-row gap-3 align-items-center mb-3 justify-content-center justify-content-md-start"> #}
+                {#                    <img src="{{ asset('bundles/alvitheme/question-mark.svg', 'asset') }}" alt="info"/> #}
+                {#                    <a class="product-detail-info text-decoration-underline" href="#"> #}
+                {#                        {{ 'product.infoLink'|trans|sw_sanitize }} #}
+                {#                    </a> #}
+                {#                </div> #}
+            {% endblock %}
+
+            {% block component_product_family %}
+                {% sw_include '@Storefront/storefront/element/cms-element-product-family.html.twig' with {
+                    product: product,
+                    showAll: true,
+                    linkToDetail: true
+                } %}
+            {% endblock %}
+
+            {{ block('buy_widget_delivery_informations') }}
+
+        {% endblock %}
+        {{ block('buy_widget_configurator_include') }}
+        {{ block('buy_widget_buy_form') }}
+    </div>
+{% endblock %}
+
+{% block buy_widget_ordernumber_container %}
+    {{ parent() }}
+    {% set numberOfPayMethods = 0 %}
+    {% for paymentMethod in page.salesChannelPaymentMethods %}
+        {% if paymentMethod.media and paymentMethod.technicalName != "swag_paypal_pay_later" %}
+            {% set numberOfPayMethods = numberOfPayMethods + 1 %}
+        {% endif %}
+    {% endfor %}
+    <div class="payments" style="--numberOfPayMethods:{{ numberOfPayMethods }};">
+        {% for paymentMethod in page.salesChannelPaymentMethods %}
+            {% if paymentMethod.media and paymentMethod.technicalName != "swag_paypal_pay_later" %}
+                <div class="is-payment">
+                    {% sw_thumbnails 'footer-payment-image-thumbnails' with { media: paymentMethod.media, sizes: { default: '100px' }, attributes: { class: 'footer-logo-image', alt: paymentMethod.media.translated.alt ? : paymentMethod.translated.name, title: paymentMethod.media.translated.title ? : paymentMethod.translated.name } } %}
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+    <div class="certificates">
+        {% set certificates = product.sortedProperties.filterByProperty('id', '095e82894d2145599e6319ce0ad7d408').first() %}
+        {% if certificates %}
+            <h4>{{ 'pdp.buyBox.badges'|trans }}</h4>
+            <div class="our-badges alpha-horizontal-slider-container" data-horizontal-scroller>
+                <div class="badges-list below-buy-box alpha-slider-elements">
+                    {% for option in certificates.options %}
+                        <div class="image-slider-item img-container">
+                            {% sw_thumbnails 'design-preview-thumbnail' with {
+                                media: option.media,
+                                sizes: {
+                                    default: '200px'
+                                },
+                                attributes: {
+                                    alt: option.translated.name|e
+                                }
+                            } %}
+                        </div>
+                    {% endfor %}
+                </div>
+                {% block alpha_horizontal_slider_controls %}
+                    <div class="product-slider-controls-container">
+                        <div class="base-slider-controls">
+                            {% block alpha_horizontal_slider_controls_items %}
+                                <button
+                                        class="alpha-slider-prev base-slider-controls-prev product-slider-controls-prev">
+                                    {% block alpha_horizontal_slider_controls_items_prev_icon %}
+                                        {% sw_icon 'left-arrow' style{
+                                            'namespace': 'AlviTheme'
+                                        } %}
+                                    {% endblock %}
+                                </button>
+                                <button
+                                        class="alpha-slider-next base-slider-controls-next product-slider-controls-next">
+                                    {% block alpha_horizontal_slider_controls_items_next_icon %}
+                                        {% sw_icon 'right-arrow' style{
+                                            'namespace': 'AlviTheme'
+                                        } %}
+                                    {% endblock %}
+                                </button>
+                            {% endblock %}
+                        </div>
+                    </div>
+                {% endblock %}
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

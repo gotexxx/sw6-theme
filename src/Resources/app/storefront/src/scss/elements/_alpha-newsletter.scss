@@ -1,0 +1,57 @@
+.newsletter {
+    .cms-section-default {
+        max-width: 800px;
+        margin-inline: auto;
+
+        .cms-element-form {
+            .card-title {
+                display: none;
+            }
+
+            .form-content {
+                text-align: center;
+
+                .form-control {
+                    background-color: #F3F8F8;
+                    border: none;
+                }
+
+                .row:first-child,
+                .form-text,
+                .js-field-toggle-newsletter-additional,
+                div:not([class]) {
+                    display: none;
+                }
+
+                .form-text.privacy-notice {
+                    align-items: center;
+                    display: flex;
+                    gap: 1rem;
+
+                    label {
+                        display: block;
+                        text-align: left;
+                    }
+                }
+
+                .btn-primary{
+                    float: none;
+                    border: none;
+                    background-image: url('data:image/svg+xml,<svg width="256" height="59" viewBox="0 0 256 59" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 23.3884C0 12.7346 8.3514 3.96391 18.996 3.52013C42.1732 2.55386 84.5659 1.00665 134.982 0.186532C183.341 -0.600118 218.781 1.26352 238.398 2.75173C248.471 3.5159 256 11.9625 256 22.0646V36.8359C256 47.6333 247.464 56.477 236.671 56.786C208.107 57.6037 154.32 59 120.087 59C87.299 59 43.8333 57.7191 19.1978 56.8924C8.46097 56.5322 0 47.7147 0 36.9719V23.3884Z" fill="%23768692"/></svg>');
+                    background-repeat: no-repeat;
+                    background-size: 100% 100%;
+                    background-color: transparent;
+                    transition: background .2s;
+                    width: 250px;
+                    color: white;
+                    font-size: $font-size-2xl;
+                    margin-top: 2rem;
+                  
+                    &:hover {
+                      background-image: url('data:image/svg+xml,<svg width="256" height="59" viewBox="0 0 256 59" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 23.3884C0 12.7346 8.3514 3.96391 18.996 3.52013C42.1732 2.55386 84.5659 1.00665 134.982 0.186532C183.341 -0.600118 218.781 1.26352 238.398 2.75173C248.471 3.5159 256 11.9625 256 22.0646V36.8359C256 47.6333 247.464 56.477 236.671 56.786C208.107 57.6037 154.32 59 120.087 59C87.299 59 43.8333 57.7191 19.1978 56.8924C8.46097 56.5322 0 47.7147 0 36.9719V23.3884Z" fill="%239CAFB8"/></svg>')
+                    }
+                }
+            }
+        }
+    }
+}

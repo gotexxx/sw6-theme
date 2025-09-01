@@ -1,0 +1,40 @@
+{% sw_extends '@Storefront/storefront/element/cms-element-alpha-horizontal-slider.html.twig' %}
+
+{% block sw_cms_element_alpha_horizontal_slider %}
+    {% set navigation = page.header.navigation %}
+    {% set activeId = navigation.active.id ?? context.salesChannel.navigationCategoryId %}
+    {% set children = navigation.getChildren(activeId) %}
+    {% set treeLength = children.tree|length %}
+    {% set sliderLayout = 'subcategory' %}
+
+    {% set sliderItems = children.tree %}
+
+    {{ parent() }}
+{% endblock %}
+
+
+{% block sw_cms_element_alpha_horizontal_slider_item_wrapper %}
+    {% set url = category_url(item.category) %}
+    {% set media = item.category.media %}
+    <a class="sub-category-container" href="{{ url }}">
+        {% if media %}
+            <div class="image-container">
+                {% sw_thumbnails 'sub-category-image-thumbnails' with {
+                    media: media,
+                    sizes: {
+                        default: "260px"
+                    },
+                    attributes: {
+                        alt: name,
+                        class: "category-image"
+                    }
+                } %}
+            </div>
+        {% else %}
+            <div class="image-placeholder"></div>
+        {% endif %}
+        <div class="cms-listing-sub-categories__item-name">
+            {{ item.category.name }}
+        </div>
+    </a>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% sw_extends '@Storefront/storefront/layout/cookie/cookie-permission.html.twig' %}
+
+{% block layout_cookie_permission_inner %}
+    {% set acceptAllCookies = config('core.basicInformation.acceptAllCookies') %}
+    <div
+            class="cookie-permission-container"
+            data-cookie-permission="true">
+        <div class="container">
+
+        {% block layout_cookie_permission_inner_content %}
+            <div class="cookie-permission-content text-center" style="max-height: 150px; overflow: auto; margin-block: .5rem">
+                <div class="h3">Einwilligung für Cookies</div>
+                {{ "cookie.message"|trans({
+                    '%url%': path('frontend.cms.page', { id: config('core.basicInformation.privacyPage') })
+                })|raw }}
+            </div>
+        {% endblock %}
+
+        {% block layout_cookie_permission_inner_button %}
+            <div class="cookie-permission--buttons">
+                {% if acceptAllCookies %}
+                    {{ block('layout_cookie_permission_inner_button_accept_all') }}
+                {% endif %}
+
+                {{ block('layout_cookie_permission_inner_button_configuration') }}
+
+                {{ block('layout_cookie_permission_inner_button_deny') }}
+            </div>
+        {% endblock %}
+
+        </div>
+    </div>
+{% endblock %}

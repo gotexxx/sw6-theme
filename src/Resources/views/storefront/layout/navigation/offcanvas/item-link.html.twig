@@ -1,0 +1,68 @@
+{% sw_extends '@Storefront/storefront/layout/navigation/offcanvas/item-link.html.twig' %}
+
+{% set media = item.category.media.url %}
+
+
+
+{% block layout_navigation_offcanvas_navigation_category_item_link %}{% set treeItemCustomFields = item.category.translated.customFields %}
+
+	{% set navIconId = treeItemCustomFields.custom_category_menu_icon %}
+	{% set navIcon = false %}
+	{% if navIconId is not empty %}
+		{% set navIcon = navIconCollection.get(navIconId) %}
+	{% endif %}
+
+	<li class="navigation-offcanvas-list-item">
+		{% block layout_navigation_offcanvas_navigation_categories_list_category_item %}
+			<a class="navigation-offcanvas-link nav-item nav-link"
+			{% if hasChildren %}
+				data-bs-toggle="collapse"
+				aria-expanded="false" aria-controls="collapse{{ item.id }}"
+				data-bs-target="#collapse{{ item.id }}"
+			{% else %}
+				href="{{ url }}"
+				{% if category_linknewtab(item.category) %}target="_blank"{% endif %}
+			{% endif %}
+			>
+				{% block layout_navigation_offcanvas_navigation_categories_list_category_item_link_text %}
+					<div class="d-flex flex-row align-items-center gap-3">
+						{% if navIcon %}
+							<div class="image-container">
+								{% sw_include '@Storefront/storefront/utilities/thumbnail.html.twig' with {
+									media: navIcon,
+									sizes: {
+										'default': '40px',
+									},
+									attributes: {
+										'width': '40',
+										'class': 'category-image'
+									}
+								} %}
+							</div>
+						{% elseif media %}
+							<div class="image-container">
+								<img src="{{ media }}" class="category-image" alt="{{ name }}">
+							</div>
+						{% else %}
+							<div class="image-placeholder"></div>
+						{% endif %}
+
+						<span itemprop="name" class="category-link">{{ name }}</span>
+					</div>
+					{% if hasChildren %}
+						{% block layout_navigation_offcanvas_navigation_categories_list_category_item_link_icon %}
+							<span class="navigation-offcanvas-link-icon js-navigation-offcanvas-loading-icon">
+								<img src="{{ asset('bundles/alvitheme/arrowdown.svg', 'asset') }}" alt="Pfeil nach unten" aria-hidden="true">
+							</span>
+						{% endblock %}
+					{% endif %}
+				{% endblock %}
+			</a>
+			{% if hasChildren %}
+				<div id="collapse{{ item.id }}" class="collapse sub-category">
+					{% sw_include '@Storefront/storefront/layout/navigation/offcanvas/sub-item-link.html.twig' with { items: item.children } %}
+				</div>
+			{% endif %}
+		{% endblock %}
+	</li>
+{% endblock %}

@@ -1,0 +1,14 @@
+.alpha-selling-points{
+    .selling-point{
+        @extend %heading;
+        @include font-size($h3-font-size);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        img {
+            width: 100%;
+            object-fit: contain;
+        }
+    }
+}

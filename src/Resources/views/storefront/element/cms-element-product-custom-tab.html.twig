@@ -1,0 +1,73 @@
+{% set tabname = 'product_' ~ tab %}
+
+{% set tabId = "tab-" ~ tab ~ product.id %}
+{% set tabHref = "#tab-" ~ tab ~ product.id ~ "-pane" %}
+{% set tabContent = "tab-" ~ tab ~ product.id ~ "-pane" %}
+
+{% block cms_element_product_custom_tab %}
+    {% set product_tab_label = product.customFields[tabname ~ "_label"] %}
+    {% set product_tab_description = product.customFields[tabname ~ "_description"] %}
+    {% set product_tab_material = product.customFields[tabname ~ "_material"] %}
+    {% set product_tab_usp  = product.customFields[tabname ~ "_usp"] %}
+    {% set product_tab_icon = product.customFields[tabname ~ "_icon"] %}
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="{{ tabId }}">
+            <button class="accordion-button product-detail-tab-navigation-link" type="button" data-bs-toggle="collapse"
+                    data-bs-target="{{ tabHref }}" aria-expanded="true" aria-controls="{{ tabContent }}">
+                {{ product_tab_label }}
+            </button>
+        </h2>
+        <div id="{{ tabContent }}" class="accordion-collapse collapse" aria-labelledby="tab"
+             data-bs-parent="#product-detail-tabs">
+            <div class="accordion-body">
+                {% if product_tab_description %}
+                    <p>
+                        {{ product_tab_description|raw }}
+                    </p>
+                {% endif %}
+
+                {% if product_tab_material %}
+                    <p>
+                        {{ product_tab_material|raw }}
+                    </p>
+                {% endif %}
+                {% if product_tab_usp %}
+                    <p>
+                        {{ product_tab_usp|raw }}
+                    </p>
+                {% endif %}
+                {% block properties %}
+                    {% if product_tab_label == "Kern" %}
+                        {% for property in product.properties %}
+                            {% if property.group.name == "Merkmale Kern" %}
+                                <div class="accordion-item-product-property">
+                                    {% sw_thumbnails 'property-media-thumbnails' with {
+                                        media: property.media,
+                                        sizes: {
+                                            default: '100px'
+                                        }
+                                    } %}
+                                    {{ property.translated.name|e }}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    {% elseif product_tab_label == "Bezug" %}
+                        {% for property in product.properties %}
+                            {% if property.group.name == "Merkmale Bezug" %}
+                                <div class="accordion-item-product-property">
+                                    {% sw_thumbnails 'property-media-thumbnails' with {
+                                        media: property.media,
+                                        sizes: {
+                                            default: '100px'
+                                        }
+                                    } %}
+                                    {{ property.translated.name|e }}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    {% endif %}
+                {% endblock %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

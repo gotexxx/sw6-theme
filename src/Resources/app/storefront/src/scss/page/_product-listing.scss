@@ -1,0 +1,251 @@
+.mobile-alvi-border-container {
+  display: none;
+}
+
+@include media-breakpoint-down(lg) {
+  .desktop-alvi-border-container {
+    display: none;
+  }
+  .mobile-alvi-border-container {
+    display: block;
+  }
+}
+
+.alvi_product_list_container {
+  .cms-block-image-text {
+    width: 100%;
+    padding-right: calc(var(--bs-gutter-x) * 0.5);
+    padding-left: calc(var(--bs-gutter-x) * 0.5)
+  }
+
+  .cms-block-sidebar-filter {
+    width: 20%;
+    padding-top: 2rem;
+    padding-left: calc(var(--bs-gutter-x) * 0.5);
+  }
+
+  .cms-block-product-listing {
+    width: 80%;
+    padding-right: calc(var(--bs-gutter-x) * 0.5);
+  }
+
+  @include media-breakpoint-down(lg) {
+    .cms-block-sidebar-filter {
+      width: 100%;
+      padding: 0;
+    }
+    .cms-block-product-listing {
+      width: 100%;
+      padding-left: calc(var(--bs-gutter-x) * 0.5);
+      padding-right: calc(var(--bs-gutter-x) * 0.5);
+    }
+  }
+}
+
+.filter-panel-wrapper, .filter-panel-items-container {
+  .filter-multi-select, .filter-range, .filter-boolean {
+    margin-right: 0;
+    width: 100%;
+  }
+
+  .filter-boolean{
+    font-size: $font-size-2xl;
+  }
+
+  .filter-panel-item .filter-panel-item-toggle {
+    border: none;
+    color: $primary;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0;
+    font-size: $font-size-2xl;
+  }
+
+  .filter-range-container {
+    padding: 5px 0;
+
+    label{
+      font-size: 13px;
+    }
+
+    .min-input, .max-input, .filter-range-unit {
+      border: none;
+      background-color: $input-bg;
+
+      &:focus {
+        outline: none;
+        box-shadow: none;
+      }
+    }
+
+    .filter-range-unit {
+      border-radius: $input-border-radius;
+    }
+  }
+
+  .filter-boolean {
+    padding: 0;
+    border: none;
+    font-family: $headings-font-family;
+  }
+
+  .sorting {
+    border: none;
+    width: 100%;
+    padding: 0;
+    font-family: $headings-font-family;
+    background-color: transparent; 
+    --bs-form-select-bg-img: url("#{$sw-asset-public-url}/bundles/alvitheme/arrowdown.svg");
+    background-size: auto;
+    background-position: right 0rem center;
+    color: $primary;
+    margin-bottom: 0.3rem;
+    font-size: $font-size-2xl;
+
+    &:focus {
+      outline: none;
+      box-shadow: none;
+    }
+  }
+}
+
+.filter-panel-active-container{
+  .filter-reset-all{
+    font-family: $display-font-family;
+  }
+}
+
+
+.sorting-mobile-container {
+  .sorting {
+    --bs-form-select-bg-img: url("#{$sw-asset-public-url}/bundles/alvitheme/arrowdown.svg");
+
+    display: none;
+    border: none;
+    width: 100%;
+    padding: 0;
+    background-size: auto;
+    background-position: right 0rem center;
+    background: none;
+
+    font-family: $display-font-family;
+    font-size: $btn-font-size;
+    color: $primary;
+
+    &:focus {
+      outline: none;
+      box-shadow: none;
+    }
+  }
+
+  @include media-breakpoint-down(lg) {
+    .sorting {
+      display: block !important;
+    }
+  }
+}
+
+.sort-icon {
+  display: none;
+}
+
+.settings-container {
+  .product-listing-title {
+    display: none;
+  }
+}
+
+@include media-breakpoint-down(lg) {
+  .product-listing-desktop-container {
+    display: none;
+  }
+  .settings-container {
+
+    .filter-panel-wrapper-toggle {
+      width: auto;
+      border: none;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+
+      &:hover {
+        background-color: transparent;
+      }
+    }
+
+    .sort-icon {
+      display: block;
+    }
+
+    .product-listing-title {
+      display: block;
+      text-align: center;
+      margin-top: 1rem;
+    }
+  }
+}
+
+.advertisement-box {
+  background-color: $secondary;
+  min-height: 400px;
+
+  img {
+    mix-blend-mode: multiply;
+    width: 58px;
+  }
+}
+
+.cms-block-product-listing {
+  .product-image-wrapper img {
+    mix-blend-mode: multiply;
+  }
+}
+
+.category-slider-layout-subcategory {
+  .alpha-slider-elements {
+    grid-auto-columns: 240px;
+    gap: $spacer-md;
+  }
+  .sub-category-container {
+    background-color: $secondary;
+    border-radius: $card-border-radius;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    .image-container {
+      border-radius: $card-border-radius $card-border-radius $card-border-radius/2 $card-border-radius/2;
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 5 !important;
+        object-fit: cover;
+      }
+    }
+
+    .cms-listing-sub-categories__item-name {
+      padding: 1rem 0;
+      text-align: center;
+      text-overflow: ellipsis;
+
+      /* Needed to make it work */
+      overflow: hidden;
+      white-space: nowrap;
+    }
+  }
+}
+
+.prose {
+  max-width: 85ch;
+  margin: 0 auto;
+
+  h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
+    margin-bottom: 0.5em;
+    margin-top: 1em;
+  }
+}
+

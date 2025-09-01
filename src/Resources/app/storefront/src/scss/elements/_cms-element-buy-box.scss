@@ -1,0 +1,16 @@
+.cms-element-buy-box {
+    .product-family{
+        display: flex;
+        justify-content: start;
+        flex-wrap: wrap;
+        margin-bottom: $spacer;
+        
+        .product-family-preview{
+            width: 60px;
+
+            &.is--active{
+                width: 72px;
+            }
+        }
+    }
+}

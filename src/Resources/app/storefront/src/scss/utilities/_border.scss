@@ -1,0 +1,192 @@
+.border-alvi {
+  position: relative;
+  width: 100%;
+  z-index: 1;
+
+  &.cms-section {
+    overflow: clip;
+    overflow-clip-margin: 60px;
+  }
+
+  &.bg-image {
+    background-blend-mode: multiply;
+  }
+}
+
+.cms-sections {
+  container-type: inline-size;
+  container-name: border-alvi;
+}
+
+.border-alvi {
+  position: relative;
+  width: 100%;
+
+  --amplitude: .3;
+  --amplitude-bottom: var(--amplitude);
+  --amplitude-top: var(--amplitude);
+
+  &.border-alvi-top {
+    --amplitude-bottom: 0;
+  }
+
+  &.border-alvi-bottom {
+    --amplitude-top: 0;
+  }
+
+  padding-top: calc(var(--amplitude-top) * 40px);
+  padding-bottom: calc(var(--amplitude-bottom) * 40px);
+
+  clip-path: polygon(
+                  0% 0%, 0% calc(100% - var(--amplitude-bottom) * 17.5px),
+                  1.69492% calc(100% - var(--amplitude-bottom) * 15.6707px),
+                  3.38983% calc(100% - var(--amplitude-bottom) * 13.8615px),
+                  5.08475% calc(100% - var(--amplitude-bottom) * 12.0922px),
+                  6.77966% calc(100% - var(--amplitude-bottom) * 10.3821px),
+                  8.47458% calc(100% - var(--amplitude-bottom) * 8.75px),
+                  10.1695% calc(100% - var(--amplitude-bottom) * 7.2138px),
+                  11.8644% calc(100% - var(--amplitude-bottom) * 5.7902px),
+                  13.5593% calc(100% - var(--amplitude-bottom) * 4.495px),
+                  15.2542% calc(100% - var(--amplitude-bottom) * 3.3422px),
+                  16.9492% calc(100% - var(--amplitude-bottom) * 2.3445px),
+                  18.6441% calc(100% - var(--amplitude-bottom) * 1.513px),
+                  20.339% calc(100% - var(--amplitude-bottom) * 0.8565px),
+                  22.0339% calc(100% - var(--amplitude-bottom) * 0.3824px),
+                  23.7288% calc(100% - var(--amplitude-bottom) * 0.0959px),
+                  25.4237% calc(100% - var(--amplitude-bottom) * 0px),
+                  27.1186% calc(100% - var(--amplitude-bottom) * 0.0959px),
+                  28.8136% calc(100% - var(--amplitude-bottom) * 0.3824px),
+                  30.5085% calc(100% - var(--amplitude-bottom) * 0.8565px),
+                  32.2034% calc(100% - var(--amplitude-bottom) * 1.513px),
+                  33.8983% calc(100% - var(--amplitude-bottom) * 2.3445px),
+                  35.5932% calc(100% - var(--amplitude-bottom) * 3.3422px),
+                  37.2881% calc(100% - var(--amplitude-bottom) * 4.495px),
+                  38.9831% calc(100% - var(--amplitude-bottom) * 5.7902px),
+                  40.678% calc(100% - var(--amplitude-bottom) * 7.2138px),
+                  42.3729% calc(100% - var(--amplitude-bottom) * 8.75px),
+                  44.0678% calc(100% - var(--amplitude-bottom) * 10.3821px),
+                  45.7627% calc(100% - var(--amplitude-bottom) * 12.0922px),
+                  47.4576% calc(100% - var(--amplitude-bottom) * 13.8615px),
+                  49.1525% calc(100% - var(--amplitude-bottom) * 15.6707px),
+                  50.8475% calc(100% - var(--amplitude-bottom) * 17.5px),
+                  52.5424% calc(100% - var(--amplitude-bottom) * 19.3292px),
+                  54.2373% calc(100% - var(--amplitude-bottom) * 21.1384px),
+                  55.9322% calc(100% - var(--amplitude-bottom) * 22.9078px),
+                  57.6271% calc(100% - var(--amplitude-bottom) * 24.6179px),
+                  59.322% calc(100% - var(--amplitude-bottom) * 26.25px),
+                  61.017% calc(100% - var(--amplitude-bottom) * 27.7862px),
+                  62.7119% calc(100% - var(--amplitude-bottom) * 29.2098px),
+                  64.4068% calc(100% - var(--amplitude-bottom) * 30.505px),
+                  66.1017% calc(100% - var(--amplitude-bottom) * 31.6578px),
+                  67.7966% calc(100% - var(--amplitude-bottom) * 32.6555px),
+                  69.4915% calc(100% - var(--amplitude-bottom) * 33.487px),
+                  71.1864% calc(100% - var(--amplitude-bottom) * 34.1435px),
+                  72.8814% calc(100% - var(--amplitude-bottom) * 34.6176px),
+                  74.5763% calc(100% - var(--amplitude-bottom) * 34.9041px),
+                  76.2712% calc(100% - var(--amplitude-bottom) * 35px),
+                  77.9661% calc(100% - var(--amplitude-bottom) * 34.9041px),
+                  79.661% calc(100% - var(--amplitude-bottom) * 34.6176px),
+                  81.3559% calc(100% - var(--amplitude-bottom) * 34.1435px),
+                  83.0509% calc(100% - var(--amplitude-bottom) * 33.487px),
+                  84.7458% calc(100% - var(--amplitude-bottom) * 32.6555px),
+                  86.4407% calc(100% - var(--amplitude-bottom) * 31.6578px),
+                  88.1356% calc(100% - var(--amplitude-bottom) * 30.505px),
+                  89.8305% calc(100% - var(--amplitude-bottom) * 29.2098px),
+                  91.5254% calc(100% - var(--amplitude-bottom) * 27.7862px),
+                  93.2203% calc(100% - var(--amplitude-bottom) * 26.25px),
+                  94.9153% calc(100% - var(--amplitude-bottom) * 24.6179px),
+                  96.6102% calc(100% - var(--amplitude-bottom) * 22.9078px),
+                  98.3051% calc(100% - var(--amplitude-bottom) * 21.1384px),
+                  100% calc(100% - var(--amplitude-bottom) * 19.3292px),
+                  100% calc(var(--amplitude-top) * 15.6708px),
+                  98.3051% calc(var(--amplitude-top) * 13.8616px),
+                  96.6102% calc(var(--amplitude-top) * 12.0922px),
+                  94.9153% calc(var(--amplitude-top) * 10.3821px),
+                  93.2203% calc(var(--amplitude-top) * 8.75px),
+                  91.5254% calc(var(--amplitude-top) * 7.2138px),
+                  89.8305% calc(var(--amplitude-top) * 5.7902px),
+                  88.1356% calc(var(--amplitude-top) * 4.495px),
+                  86.4407% calc(var(--amplitude-top) * 3.3422px),
+                  84.7458% calc(var(--amplitude-top) * 2.3446px),
+                  83.0509% calc(var(--amplitude-top) * 1.513px),
+                  81.3559% calc(var(--amplitude-top) * 0.8565px),
+                  79.661% calc(var(--amplitude-top) * 0.3824px),
+                  77.9661% calc(var(--amplitude-top) * 0.0959px),
+                  76.2712% calc(var(--amplitude-top) * 0px),
+                  74.5763% calc(var(--amplitude-top) * 0.0959px),
+                  72.8814% calc(var(--amplitude-top) * 0.3824px),
+                  71.1864% calc(var(--amplitude-top) * 0.8565px),
+                  69.4915% calc(var(--amplitude-top) * 1.513px),
+                  67.7966% calc(var(--amplitude-top) * 2.3446px),
+                  66.1017% calc(var(--amplitude-top) * 3.3422px),
+                  64.4068% calc(var(--amplitude-top) * 4.495px),
+                  62.7119% calc(var(--amplitude-top) * 5.7902px),
+                  61.017% calc(var(--amplitude-top) * 7.2138px),
+                  59.322% calc(var(--amplitude-top) * 8.75px),
+                  57.6271% calc(var(--amplitude-top) * 10.3821px),
+                  55.9322% calc(var(--amplitude-top) * 12.0922px),
+                  54.2373% calc(var(--amplitude-top) * 13.8616px),
+                  52.5424% calc(var(--amplitude-top) * 15.6708px),
+                  50.8475% calc(var(--amplitude-top) * 17.5px),
+                  49.1525% calc(var(--amplitude-top) * 19.3293px),
+                  47.4576% calc(var(--amplitude-top) * 21.1385px),
+                  45.7627% calc(var(--amplitude-top) * 22.9078px),
+                  44.0678% calc(var(--amplitude-top) * 24.6179px),
+                  42.3729% calc(var(--amplitude-top) * 26.25px),
+                  40.678% calc(var(--amplitude-top) * 27.7862px),
+                  38.9831% calc(var(--amplitude-top) * 29.2098px),
+                  37.2881% calc(var(--amplitude-top) * 30.505px),
+                  35.5932% calc(var(--amplitude-top) * 31.6578px),
+                  33.8983% calc(var(--amplitude-top) * 32.6555px),
+                  32.2034% calc(var(--amplitude-top) * 33.487px),
+                  30.5085% calc(var(--amplitude-top) * 34.1435px),
+                  28.8136% calc(var(--amplitude-top) * 34.6176px),
+                  27.1186% calc(var(--amplitude-top) * 34.9041px),
+                  25.4237% calc(var(--amplitude-top) * 35px),
+                  23.7288% calc(var(--amplitude-top) * 34.9041px),
+                  22.0339% calc(var(--amplitude-top) * 34.6176px),
+                  20.339% calc(var(--amplitude-top) * 34.1435px),
+                  18.6441% calc(var(--amplitude-top) * 33.487px),
+                  16.9492% calc(var(--amplitude-top) * 32.6555px),
+                  15.2542% calc(var(--amplitude-top) * 31.6578px),
+                  13.5593% calc(var(--amplitude-top) * 30.505px),
+                  11.8644% calc(var(--amplitude-top) * 29.2098px),
+                  10.1695% calc(var(--amplitude-top) * 27.7862px),
+                  8.47458% calc(var(--amplitude-top) * 26.25px),
+                  6.77966% calc(var(--amplitude-top) * 24.6179px),
+                  5.08475% calc(var(--amplitude-top) * 22.9078px),
+                  3.38983% calc(var(--amplitude-top) * 21.1385px),
+                  1.69492% calc(var(--amplitude-top) * 19.3293px),
+                  0% calc(var(--amplitude-top) * 17.5px), 0% 0%
+  );
+
+}
+
+.border-alvi + .border-alvi {
+  --amplitude-top: 0;
+  margin-top: -40px !important;
+  padding-top: 40px;
+  z-index: 0;
+}
+
+.amplitude-low {
+  --amplitude: .2;
+}
+
+.amplitude-high {
+  --amplitude: 1;
+}
+
+@container border-alvi (min-width: 600px) {
+  .border-alvi {
+    --amplitude: .6;
+  }
+
+  .amplitude-low {
+    --amplitude: .4;
+  }
+
+  .amplitude-high {
+    --amplitude: 2;
+  }
+}

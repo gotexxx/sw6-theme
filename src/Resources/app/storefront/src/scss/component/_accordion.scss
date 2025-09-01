@@ -1,0 +1,17 @@
+.accordion-button {
+  font-size: inherit;
+  font-weight: 700;
+
+  &:not(.collapsed) {
+    box-shadow: none;
+  }
+
+  &::after {
+    background-position: center;
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: none;
+  }
+}

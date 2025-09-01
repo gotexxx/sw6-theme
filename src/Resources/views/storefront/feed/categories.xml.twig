@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+    <channel>
+        {% for category in categories %}
+            {% set breadcrumbCategories = sw_breadcrumb_full(category, context.context) %}
+            {% set categoryThumb = category.media.getThumbnails() ? category.media.getThumbnails()|filter(t => (t.getHeight() <= 800))|first : category.media %}
+
+            <item>
+                <id>{{ category.id }}</id>
+                <title>{{ category.translated.name ?: '' }}</title>
+                <type>{{ category.type }}</type>
+                <meta_title>{{ category.translated.meta_title ?: '' }}</meta_title>
+                <meta_description>{{ category.translated.meta_description ?: '' }}</meta_description>
+                <link>{{ seoUrl('frontend.navigation.page', { navigationId: category.id }) }}</link>
+                <guid>{{ seoUrl('frontend.navigation.page', { navigationId: category.id }) }}</guid>
+                <description>{{ category.translated.description|striptags }}</description>
+                <breadcrumb>
+                    {%- for breadcrumbCategory in breadcrumbCategories -%}
+                        {%- set name = breadcrumbCategory.translated.name -%}
+                        {{- name -}}
+                        {%- if not loop.last -%}
+                            |
+                        {%- endif -%}
+                    {%- endfor -%}
+                </breadcrumb>
+                <image>{{ categoryThumb.getUrl() }}</image>
+            </item>
+        {% endfor %}
+    </channel>
+</rss>

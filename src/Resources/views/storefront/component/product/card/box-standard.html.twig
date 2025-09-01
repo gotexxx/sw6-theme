@@ -1,0 +1,15 @@
+{% sw_extends '@Storefront/storefront/component/product/card/box-standard.html.twig' %}
+
+{% block component_product_box_variant_characteristics %}
+	{{ parent() }}
+
+	{% block component_product_family %}
+		{% sw_include '@Storefront/storefront/element/cms-element-product-family.html.twig' with {
+            product: product,
+            showAll: false,
+            linkToDetail: false
+        } %}
+	{% endblock %}
+{% endblock %}
+
+{% block component_product_box_description %}{% endblock %}

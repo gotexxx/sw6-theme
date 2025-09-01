@@ -1,0 +1,87 @@
+{% block element_alvi_groessen_rechner %}
+    <div class="alvi-groessen-tabelle"
+    >
+       {#  <button class="btn btn-light"
+                onclick="
+                if(this.parentElement.lastElementChild.style.maxHeight==''||this.parentElement.lastElementChild.style.maxHeight=='0px'){
+                    this.parentElement.lastElementChild.style.maxHeight=(this.parentElement.lastElementChild.lastElementChild.clientHeight+100)+'px';
+                }
+                else{
+                    this.parentElement.lastElementChild.style.maxHeight='0px';
+                }
+                console.log(this.parentElement.lastElementChild.lastElementChild.clientHeight)
+        ">
+        </button>#}
+        <div
+                class="size-table-headline collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseTargetSizeTable"
+                aria-expanded="false"
+                aria-controls="collapseTargetSizeTable"
+        >
+            {{ 'customFields.custom_groessentabelle_value'|trans }}
+            {% sw_icon 'arrow-head-right' %}
+        </div>
+        <div class="table-container collapse"
+             id="collapseTargetSizeTable"
+        >
+            <table>
+                <tr>
+                    <th>Von</th>
+                    <th>Bis</th>
+                    <th>Größe</th>
+                </tr>
+                <tr>
+                    <td>42 cm</td>
+                    <td>49 cm</td>
+                    <td>44</td>
+                </tr>
+                <tr>
+                    <td>48 cm</td>
+                    <td>55 cm</td>
+                    <td>50</td>
+                </tr>
+                <tr>
+                    <td>54 cm</td>
+                    <td>61 cm</td>
+                    <td>56</td>
+                </tr>
+                <tr>
+                    <td>60 cm</td>
+                    <td>67 cm</td>
+                    <td>62</td>
+                </tr>
+                <tr>
+                    <td>66 cm</td>
+                    <td>73 cm</td>
+                    <td>68</td>
+                </tr>
+                <tr>
+                    <td>72 cm</td>
+                    <td>79 cm</td>
+                    <td>74</td>
+                </tr>
+                <tr>
+                    <td>78 cm</td>
+                    <td>85 cm</td>
+                    <td>80</td>
+                </tr>
+                <tr>
+                    <td>84 cm</td>
+                    <td>91 cm</td>
+                    <td>86</td>
+                </tr>
+                <tr>
+                    <td>90 cm</td>
+                    <td>97 cm</td>
+                    <td>92</td>
+                </tr>
+                <tr>
+                    <td>102 cm</td>
+                    <td>109 cm</td>
+                    <td>104</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,28 @@
+.cms-element-ueber-uns-tabs {
+  ul {
+    display: flex;
+    justify-content:space-evenly;
+    gap: 20px;
+    border-bottom: none;
+
+    li {
+      list-style-type: none;
+      font-family: "Amatic SC";
+      font-size: 2rem;
+      font-weight: 700;
+      @include blob(#ECF3F3, true);
+
+      .nav-link {
+        border: none;
+      }
+
+      .nav-link.active {
+        background-color: transparent;
+        border: none;
+      }
+
+    }
+  }
+
+
+}

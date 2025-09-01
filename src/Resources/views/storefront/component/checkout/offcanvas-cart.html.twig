@@ -1,0 +1,13 @@
+{% sw_extends '@Storefront/storefront/component/checkout/offcanvas-cart.html.twig' %}
+
+{% block utilities_offcanvas_content %}
+
+    {% block offcanvas_alvi_cheering_outer %}
+        {% if (page.cart.lineItems|length > 0) %}
+            {% sw_include '@Storefront/storefront/component/checkout/alvi-cheering.html.twig' %}
+        {% endif %}
+    {% endblock %}
+
+    {{ parent() }}
+
+{% endblock %}

@@ -1,0 +1,13 @@
+{% block sw_cms_element_ueber_uns_tabs_config %}
+    <div class="sw-cms-el-config-ueber-uns-tabs">
+        <sw-entity-multi-select
+                entityName="cms_page"
+                v-modal="pageCollection"
+                :criteria="pageTypeCriteria"
+                :entityCollection="pageCollection"
+                @update:entity-collection="setIds"
+        >
+
+        </sw-entity-multi-select>
+    </div>
+{% endblock %}

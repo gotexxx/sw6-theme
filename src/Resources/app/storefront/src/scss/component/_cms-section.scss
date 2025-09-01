@@ -1,0 +1,29 @@
+.cms-sections > *:nth-of-type(n + 2) {
+    --section-gap:  var( --section-margin );
+    &.border-alvi {
+        --section-gap: calc(40px + var( --section-margin ));
+    }
+    &.mt-none {
+        --section-gap: 0;
+    }
+
+    margin-top: var(--section-gap);
+}
+
+.is-logo .cms-element-image .cms-image {
+    max-width: 140px;
+}
+
+.cms-element-title {
+    @include headlineFont($h2-font-size);
+    font-size: $h2-font-size !important;
+}
+
+/**
+Center Text for full width columns
+ **/
+.cms-row .col-12 {
+    .cms-element-title {
+        text-align: center;
+    }
+}

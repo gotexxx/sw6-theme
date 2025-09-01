@@ -1,0 +1,99 @@
+// $grid-breakpoints: (
+//   xs: 0,
+//   sm: 576px,
+//   md: 768px,
+//   lg: 992px,
+//   xl: 1200px,
+//   xxl: 1400px
+// ) !default;
+
+$primary: #586874;
+$secondary: #ECF3F3;
+
+$sw-headline-color: #586874;
+$discount-price-color: #FF6A8E;
+
+$headings-font-family: 'Amatic SC';
+$input-btn-font-family: 'Amatic SC';
+$display-font-family: 'Inter';
+
+$h1-font-size: 48px;
+$h2-font-size: 36px;
+$h3-font-size: 32px;
+$h4-font-size: 26px;
+$h5-font-size: 18px;
+
+$input-border-radius: 20px;
+$input-border-radius-sm: 20px;
+$input-border-radius-lg: 20px;
+$input-font-family: $display-font-family;
+
+$card-bg: rgba($secondary, 0.4);
+$card-border-radius: 40px;
+$card-border-width: 0px;
+$card-border-color: transparent;
+$card-color: $primary;
+
+$input-bg: #fff;
+$footer-bg: #DDE6E8;
+
+$price-color: $primary;
+$headings-color: $primary;
+// $border-color: transparent;
+
+$sw-color-brand-primary: $primary;
+$body-color: $primary;
+
+$btn-link-color: $sw-headline-color;
+$btn-color: $sw-headline-color;
+$buy-btn-bg: #9CAFB8;
+$btn-border-color: transparent;
+
+$btn-font-size: 1.2rem;
+
+$nav-link-padding-x: 1rem;
+$nav-link-padding-y: 1rem;
+
+$accordion-button-icon: url("#{$sw-asset-public-url}/bundles/alvitheme/arrowdown.svg");
+$accordion-button-active-icon: url("#{$sw-asset-public-url}/bundles/alvitheme/arrowdown.svg");
+
+$font-size-base: 1rem;
+$font-size-xl: $font-size-base * 1.5 !default;
+$font-size-2xl: $font-size-base * 1.65 !default;
+$font-size-3xl: $font-size-base * 2.5 !default;
+
+
+$pagination-color: $primary;
+$pagination-bg: $card-bg;
+$pagination-border-radius: $card-border-radius/2;
+
+$pagination-disabled-bg: $card-bg;
+
+$pagination-active-bg: $card-bg;
+$pagination-active-color: black;
+
+$spacer: 1rem;
+$gap: $spacer * 1.25 !default;
+
+$grid-breakpoints: (
+        xs: 0,
+        sm: 576px,
+        md: 768px,
+        lg: 992px,
+        xl: 1200px,
+        xxl: 1560px
+);
+
+$container-max-widths: (
+        sm: 100%,
+        md: 100%,
+        lg: 100%,
+        xl: 1140px,
+        xxl: 1520px
+);
+
+:root {
+  --gap: clamp(10px, 3vw, 2rem);
+  --section-spacing: clamp(10px, 3vw, 2rem);
+  --section-margin: clamp(1rem, 6vw, 6rem);
+}

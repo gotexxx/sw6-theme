@@ -1,0 +1,73 @@
+{% sw_extends '@Storefront/storefront/component/delivery-information.html.twig' %}
+{% block component_delivery_information %}
+    {% set downloadFlag = constant('Shopware\\Core\\Content\\Product\\State::IS_DOWNLOAD') %}
+
+    {# @var product \Shopware\Core\Content\Product\ProductEntity #}
+    {% if page is defined and page.product is defined %}
+        {% set product = page.product %}
+    {% endif %}
+
+    <div class="product-delivery-information">
+        {% if product.shippingFree %}
+            {% block component_delivery_information_shipping_free %}
+                {{ parent() }}
+            {% endblock %}
+        {% endif %}
+
+        {% if not product.active %}
+            {% block component_delivery_information_not_available %}
+                {{ parent() }}
+            {% endblock %}
+        {% elseif product.releaseDate and product.releaseDate|date('U') > "now"|date('U') %}
+            {% block component_delivery_information_pre_order %}
+                {{ parent() }}
+            {% endblock %}
+        {% elseif (product.availableStock >= product.minPurchase or (downloadFlag in product.states and not product.isCloseout)) and product.deliveryTime %}
+            {% block component_delivery_information_available %}
+                {{ parent() }}
+            {% endblock %}
+            {# --------------- #}
+        {% elseif (product.availableStock >= product.minPurchase or (downloadFlag in product.states and not product.isCloseout)) %}
+            {% block component_delivery_information_standard_delivery_time %}
+                <link itemprop="availability" href="http://schema.org/InStock">
+                <p class="delivery-information delivery-available">
+                    <span class="delivery-status-indicator bg-success"></span>
+                    {{ "detail.deliveryTimeAvailable"|trans({
+                        '%name%': "1-3 Tage"
+                    })|sw_sanitize }}
+                </p>
+            {% endblock %}
+            {# --------------- #}
+        {% elseif product.isCloseout and product.availableStock < product.minPurchase %}
+            {% block component_delivery_information_soldout %}
+                {{ parent() }}
+            {% endblock %}
+        {% elseif product.availableStock < product.minPurchase and product.deliveryTime and product.restockTime %}
+            {% block component_delivery_information_restock %}
+                {{ parent() }}
+            {% endblock %}
+        {% else %}
+            {% block component_delivery_information_default %}{% endblock %}
+        {% endif %}
+
+        {% set price = product.calculatedPrice %}
+
+        {% if product.calculatedPrices|length == 1 %}
+            {% set price = product.calculatedPrices.first %}
+        {% endif %}
+
+        <p class="shipping-information">
+            <img src="{{ asset('bundles/alvitheme/delivery.svg', 'asset') }}">
+            {% if price.unitPrice > 39 %}
+                {{ 'header.freeShippingSimple'|trans|sw_sanitize }}
+            {% else %}
+                {{ 'header.freeShipping'|trans|sw_sanitize }}
+            {% endif %}
+        </p>
+
+        <p class="return-information">
+            <img src="{{ asset('bundles/alvitheme/return.svg', 'asset') }}">
+            {{ 'header.freeReturn'|trans|sw_sanitize }}
+        </p>
+    </div>
+{% endblock %}

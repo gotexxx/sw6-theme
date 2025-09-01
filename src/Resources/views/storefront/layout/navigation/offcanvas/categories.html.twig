@@ -1,0 +1,78 @@
+{% sw_extends '@Storefront/storefront/layout/navigation/offcanvas/categories.html.twig' %}
+
+{% block layout_navigation_offcanvas_navigation_categories %}
+    {% set navIconMediaIds = [] %}
+    {% set navIconMedias = {} %}
+
+    {% for treeItem in navigation.tree %}
+        {% set treeItemCustomFields = treeItem.category.translated.customFields %}
+        {% set navIconId = treeItemCustomFields.custom_category_menu_icon %}
+
+        {% if navIconId is not empty %}
+            {% set navIconMediaIds = navIconMediaIds|merge([navIconId]) %}
+        {% endif %}
+
+        {% for subTreeItem in treeItem.children %}
+            {% set treeItemCustomFields = subTreeItem.category.translated.customFields %}
+            {% set navIconId = treeItemCustomFields.custom_category_menu_icon %}
+
+            {% if navIconId is not empty %}
+                {% set navIconMediaIds = navIconMediaIds|merge([navIconId]) %}
+            {% endif %}
+
+            {% for subSubTreeItem in subTreeItem.children %}
+                {% set treeItemCustomFields = subSubTreeItem.category.translated.customFields %}
+                {% set navIconId = treeItemCustomFields.custom_category_menu_icon %}
+
+                {% if navIconId is not empty %}
+                    {% set navIconMediaIds = navIconMediaIds|merge([navIconId]) %}
+                {% endif %}
+            {% endfor %}
+        {% endfor %}
+    {% endfor %}
+
+    {% if navIconMediaIds is not empty %}
+        {% set navIconCollection = searchMedia(navIconMediaIds, context.context) %}
+    {% endif %}
+
+    <div class="navigation-offcanvas-content{% if isRoot %} navigation-offcanvas-root{% endif %}">
+        {% if not isRoot %}
+            {% sw_include '@Storefront/storefront/layout/navigation/offcanvas/show-all-link.html.twig' %}
+
+            {% sw_include '@Storefront/storefront/layout/navigation/offcanvas/active-item-link.html.twig' with { item: active } %}
+
+            {% sw_include '@Storefront/storefront/layout/navigation/offcanvas/back-link.html.twig' with { item: active } %}
+        {% else %}
+            {% sw_include '@Storefront/storefront/layout/navigation/offcanvas/general-headline.html.twig' %}
+        {% endif %}
+
+        <ul class="list-unstyled navigation-offcanvas-list">
+            {% if not isRoot and active.type != 'folder' %}
+                {% sw_include '@Storefront/storefront/layout/navigation/offcanvas/show-active-link.html.twig' with { item: active } %}
+            {% endif %}
+
+            {# @var item \Shopware\Core\Content\Category\Tree\TreeItem #}
+            {% for item in children.tree %}
+                {% sw_include '@Storefront/storefront/layout/navigation/offcanvas/item-link.html.twig' with { item: item, activeId: activeId, navIcon: navIcon, navIconCollection: navIconCollection } %}
+            {% endfor %}
+        </ul>
+    </div>
+
+
+{#    <div class="navigation-offcanvas-container js-navigation-offcanvas">#}
+{#        <div class="navigation-offcanvas-overlay-content js-navigation-offcanvas-overlay-content">#}
+{#            <ul class="list-unstyled navigation-offcanvas-list">#}
+{#                {% for item in navigation.tree %}#}
+{#                    {% set treeItemCustomFields = item.category.translated.customFields %}#}
+{#                    {% set navIconId = treeItemCustomFields.custom_category_menu_icon %}#}
+{#                    {% set navIcon = false %}#}
+{#                    {% if navIconId is not empty %}#}
+{#                        {% set navIcon = navIconCollection.get(navIconId) %}#}
+{#                    {% endif %}#}
+
+{#                    {% sw_include '@Storefront/storefront/layout/navigation/offcanvas/item-link.html.twig' with { item: item, activeId: activeId, navIcon: navIcon, navIconCollection: navIconCollection } %}#}
+{#                {% endfor %}#}
+{#            </ul>#}
+{#        </div>#}
+{#    </div>#}
+{% endblock %}

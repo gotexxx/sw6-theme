@@ -1,0 +1,88 @@
+{% sw_extends '@Storefront/storefront/element/cms-element-alpha-selling-points.html.twig' %}
+
+{% block element_alpha_selling_points %}
+	{% set usp1Id = '0192231e30857afeb7b55775e29b8bfc' %}
+	{% set usp2Id = '0192231e307d7b33ac20f3dd70f891a4' %}
+	{% set usp3Id = '018fe2c493fb7537b0d6aad0a4b1ec1e' %}
+	{% set usp4Id = '018fe2c493fa73908e03890d6c23e238' %}
+
+	{# initial ID array #}
+	{% set pictogramIds = [usp1Id, usp2Id, usp3Id, usp4Id] %}
+
+	{# do a single fetch from database #}
+	{% set mediaCollection = searchMedia(pictogramIds, context.context) %}
+
+	{% set usp1 = mediaCollection.get(usp1Id) %}
+	{% set usp2 = mediaCollection.get(usp2Id) %}
+	{% set usp3 = mediaCollection.get(usp3Id) %}
+	{% set usp4 = mediaCollection.get(usp4Id) %}
+
+	<div class="alpha-selling-points">
+		<div class="selling-point">
+			<div class="icon icon-5x" aria-hidden="true">
+				{% sw_thumbnails 'alpha-usp-image' with {
+					media: usp1,
+					sizes: {
+						'default': '200px'
+					},
+					attributes: {
+						'alt': 'usp.text-1'|trans|sw_sanitize,
+					}
+				} %}
+			</div>
+			<div>
+				{{'usp.text-1'|trans|sw_sanitize}}
+			</div>
+		</div>
+		<div class="selling-point">
+			<div class="icon icon-5x" aria-hidden="true">
+
+				{% sw_thumbnails 'alpha-usp-image' with {
+					media: usp2,
+					sizes: {
+						'default': '200px'
+					},
+					attributes: {
+						'alt': 'usp.text-2'|trans|sw_sanitize,
+					}
+				} %}
+			</div>
+			<div>
+				{{'usp.text-2'|trans|sw_sanitize}}
+			</div>
+		</div>
+		<div class="selling-point">
+			<div class="icon icon-5x" aria-hidden="true">
+				{% sw_thumbnails 'alpha-usp-image' with {
+					media: usp3,
+					sizes: {
+						'default': '200px'
+					},
+					attributes: {
+						'alt': 'usp.text-3'|trans|sw_sanitize,
+					}
+				} %}
+			</div>
+			<div>
+				{{'usp.text-3'|trans|sw_sanitize}}
+			</div>
+		</div>
+		<div class="selling-point">
+			<div class="icon icon-5x" aria-hidden="true">
+
+				{% sw_thumbnails 'alpha-usp-image' with {
+					media: usp4,
+					sizes: {
+						'default': '200px'
+					},
+					attributes: {
+						'alt': 'usp.text-4'|trans|sw_sanitize,
+					}
+				} %}
+			</div>
+			<div>
+				{{'usp.text-4'|trans|sw_sanitize}}
+			</div>
+		</div>
+	</div>
+{% endblock %}

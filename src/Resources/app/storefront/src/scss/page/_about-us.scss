@@ -1,0 +1,86 @@
+.about-us {
+    
+    .card {
+        border-radius: $card-border-radius/2;
+        .card-title{
+            border-bottom: none;
+            text-align: center;
+            @extend %heading;
+            //@include font-size($h1-font-size);
+        }
+    }
+
+    .cms-image-container {
+        img {
+            border-radius: $card-border-radius/2;
+        }
+    }
+
+    .alternating {
+        .cms-block-container .cms-block-container-row {
+            flex-direction: row-reverse;
+        }
+    }
+
+    @media (min-width: map-get($grid-breakpoints, md)) {
+        .prose {
+            .cms-block-container .cms-block-container-row {
+                .col-md-6:has(.cms-element-text) {
+                    flex: 0 0 40%;
+                    max-width: 40%;
+                }
+
+                .col-md-6:has(.cms-element-image) {
+                    flex: 0 0 60%;
+                    max-width: 60%;
+                }
+            }
+        }
+    }
+
+    input,
+    textarea,
+    select {
+        background-color: #F3F8F8;
+        border: none;
+    }
+
+    textarea {
+        border-radius: $card-border-radius/2;
+    }
+
+    .cms-element-form {
+        .btn-primary {
+            color: white;
+            width: 176px;
+            height: 52px;
+            // need proper clippath for responsive design
+            clip-path: path("M0 22.7068C0 12.1625 8.17108 3.44843 18.7019 2.9142C35.3822 2.06802 61.899 0.914274 92.8 0.26987C122.362 -0.346606 144.902 0.883678 159.016 2.08603C168.825 2.92157 176 11.2105 176 21.0544V30.4461C176 41.1738 167.557 49.9861 156.836 50.366C136.342 51.0921 103.917 52.1055 82.56 52.1055C62.4053 52.1055 36.3824 51.203 18.991 50.4911C8.34192 50.0552 0 41.2765 0 30.6185V22.7068Z");
+            font-size: $font-size-xl;
+        }
+    }
+}
+
+.clippath-border {
+    &::before {
+        content: " ";
+        height: 50px;
+        width: 100%;
+        // need proper clippath for responsive design
+        clip-path: path("M1920 103.878H0V14.9912C170.7 26.2791 582.63 42.8213 946 14.9905C1299.72 -12.1015 1745.47 3.70325 1920 14.9912V103.878Z");
+        display: inline-block;
+        background-color: white;
+        transform: scale(-1);
+    }
+
+    &::after {
+        content: " ";
+        height: 65px;
+        width: 100%;
+        clip-path: path("M0 0.495605H1920V51.8525C1749.3 45.3306 1337.37 35.7729 974 51.8529C620.276 67.5061 174.53 58.3744 0 51.8525V0.495605Z");
+        display: inline-block;
+        background-color: white;
+        transform: scale(-1);
+        margin-bottom: -10px;
+    }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "alpha/alvi-theme",
+  "description": "Theme for ALVI",
+  "type": "shopware-platform-plugin",
+  "version": "v0.0.1",
+  "license": "MIT",
+  "autoload": {
+    "psr-4": {
+      "AlviTheme\\": "src/"
+    }
+  },
+  "extra": {
+    "shopware-plugin-class": "AlviTheme\\AlviTheme",
+    "label": {
+      "de-DE": "Theme AlviTheme plugin",
+      "en-GB": "Theme AlviTheme plugin"
+    }
+  }
+}

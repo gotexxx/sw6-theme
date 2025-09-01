@@ -1,0 +1,28 @@
+{% block layout_navigation_flyout_teaser %}
+    {% if media %}
+        <div class="col-4">
+            <a class="navigation-flyout-teaser teaser-link"
+               href="{{ link }}">
+                {% sw_include '@Storefront/storefront/utilities/thumbnail.html.twig' with {
+                    media: media,
+                    sizes: {
+                        'lg': '100px',
+                        'xl': '100px'
+                    },
+                    attributes: {
+                        'class': 'navigation-image',
+                    }
+
+                } %}
+                <div class="nav-text-teaser">
+                        <div class="teaser-title">
+                        {{ title }}
+                        </div>
+                    <span>{{ "AlviTheme.header.navImgLinkText"|trans|sw_sanitize }}</span>
+                    {% sw_icon 'arrow-head-right' style { 'size': 'xs' } %}
+                </div>
+            </a>
+        </div>
+    {% endif %}
+{% endblock %}
+

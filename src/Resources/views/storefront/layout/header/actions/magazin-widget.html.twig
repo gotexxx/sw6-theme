@@ -1,0 +1,25 @@
+{% block layout_header_actions_magazin_widget %}
+    {% if position is empty %}
+        {% set position = 'top-bar' %}
+    {% endif %}
+    <button class="btn top-bar-nav-btn" type="button" id="serviceDropdown-{{ position }}" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        {% block layout_header_actions_service_widget_dropdown_toggle_name %}
+            <span class="top-bar-nav-text">{{ 'header.magazine'|trans|sw_sanitize }}</span>
+            <img src="{{ asset('bundles/alvitheme/arrowdown.svg', 'asset') }}" alt="Pfeil nach unten" aria-hidden="true">
+        {% endblock %}
+    </button>
+    {% block layout_header_actions_service_widget_form_items %}
+        <div class="top-bar-list dropdown-menu dropdown-menu-end" aria-labelledby="serviceDropdown-{{ position }}">
+            <div class="top-bar-list-item dropdown-item" title="Blog">
+                    <a class="top-bar-list-label" href="/magazin/blog" title="Blog">
+                        Blog
+                    </a>
+            </div>
+            <div class="top-bar-list-item dropdown-item" title="Ratgeber">
+                <a class="top-bar-list-label" href="/magazin/ratgeber" title="Ratgeber">
+                    Ratgeber
+                </a>
+            </div>
+        </div>
+    {% endblock %}
+{% endblock %}

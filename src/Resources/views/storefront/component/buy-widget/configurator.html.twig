@@ -1,0 +1,14 @@
+{% sw_extends '@Storefront/storefront/component/buy-widget/configurator.html.twig' %}
+
+{% block buy_widget_configurator_group_title_text %}
+    {{ "product.configuratorGroupText"|trans({'%name%': group.translated.name}) }}{#- -#}
+{% endblock %}
+{#
+{% block buy_widget_configurator_form %}
+    {{ parent() }}
+    {% if product.customFields["custom_size_chart_value"] %}
+        {% set template = '@Storefront/storefront/component/buy-widget/groessentabelle-' ~ product.customFields["custom_size_chart_value"] ~ '.html.twig' %}
+        {% sw_include template ignore missing %}
+    {% endif %}
+{% endblock %}
+#}

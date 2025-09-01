@@ -1,0 +1,75 @@
+<?xml version="1.0" ?>
+
+<container xmlns="http://symfony.com/schema/dic/services"
+>
+    <services>
+        <service id="AlviTheme\Controller\DoofinderController" public="true">
+            <argument type="service" id="sales_channel.category.repository"/>
+
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+            <call method="setTwig">
+                <argument type="service" id="twig"/>
+            </call>
+        </service>
+
+        <service id="AlviTheme\Subscriber\ProductSubscriber">
+            <argument type="service" id="sales_channel.product.repository"/>
+
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="AlviTheme\Subscriber\JTLProductSubscriber">
+            <argument type="service" id="sales_channel.product.repository"/>
+
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="AlviTheme\Subscriber\ProductPageCriteriaEventSubscriber">
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="AlviTheme\DataResolver\AlphaUeberUnsCmsElementResolver">
+            <tag name="shopware.cms.data_resolver"/>
+            <argument type="tagged" tag="shopware.cms.data_resolver"/>
+            <argument type="collection">
+                <argument type="service" key="product" id="sales_channel.product.repository" />
+            </argument>
+            <argument type="service" id="Shopware\Core\Framework\DataAbstractionLayer\DefinitionInstanceRegistry"/>
+            <argument type="service" id="Shopware\Core\Framework\Extensions\ExtensionDispatcher"/>
+        </service>
+
+        <service id="AlviTheme\Framework\Twig\Extension\ProductGroupIdExtension">
+            <tag name="twig.extension"/>
+        </service>
+
+        <service id="AlviTheme\Subscriber\ProductExportSubscriber">
+            <argument type="service" id="Shopware\Core\Content\Category\Service\NavigationLoader" />
+            <argument type="service" id="Shopware\Core\Content\ProductStream\Service\ProductStreamBuilder"/>
+            <argument type="service" id="category.repository" />
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service" id="sales_channel.product.repository" />
+            <tag name="kernel.event_subscriber" />
+        </service>
+
+        <service id="AlviTheme\Controller\CustomCheckoutController" public="true" >
+            <argument type="service" id="Shopware\Core\Checkout\Cart\SalesChannel\CartService"/>
+            <argument type="service" id="Shopware\Storefront\Page\Checkout\Cart\CheckoutCartPageLoader"/>
+            <argument type="service" id="Shopware\Storefront\Page\Checkout\Confirm\CheckoutConfirmPageLoader"/>
+            <argument type="service" id="Shopware\Storefront\Page\Checkout\Finish\CheckoutFinishPageLoader"/>
+            <argument type="service" id="Shopware\Core\Checkout\Order\SalesChannel\OrderService"/>
+            <argument type="service" id="Shopware\Core\Checkout\Payment\PaymentProcessor"/>
+            <argument type="service" id="Shopware\Storefront\Page\Checkout\Offcanvas\OffcanvasCartPageLoader"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument type="service" id="Shopware\Core\Checkout\Customer\SalesChannel\LogoutRoute"/>
+            <argument type="service" id="Shopware\Core\Checkout\Cart\SalesChannel\CartLoadRoute"/>
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+            <call method="setTwig">
+                <argument type="service" id="twig"/>
+            </call>
+        </service>
+    </services>
+</container>

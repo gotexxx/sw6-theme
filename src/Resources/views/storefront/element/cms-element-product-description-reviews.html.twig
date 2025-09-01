@@ -1,0 +1,380 @@
+{% sw_extends '@Storefront/storefront/element/cms-element-product-description-reviews.html.twig' %}
+
+{% block element_product_description_reviews %}
+    {% set config = element.fieldConfig.elements %}
+    {% set product = page.product ? page.product : element.data.product %}
+    {% set descriptionTabId = "description-tab-" ~ product.id %}
+    {% set descriptionTabHref = "#description-tab-" ~ product.id ~ "-pane" %}
+    {% set descriptionTabContent = "description-tab-" ~ product.id ~ "-pane" %}
+    {% set reviewTabId = "review-tab-" ~ product.id %}
+    {% set reviewTabHref = "#review-tab-" ~ product.id ~ "-pane" %}
+    {% set reviewTabContent = "review-tab-" ~ product.id ~ "-pane" %}
+
+    {% set product_tab1_label = product.customFields["product_tab1_label"] %}
+    {% set product_tab2_label = product.customFields.product_tab2_label %}
+    {% set product_tab3_label = product.customFields.product_tab3_label %}
+
+    {% set heartMediaId = '018fe2c493fc765a92d1fea3df6a4b6d' %}
+    {% set nachhaltigMediaId = '018fe2c493fa73908e03890d6c23e238' %}
+    {% set mixMatchMediaId = '018fe2c493fb7537b0d6aacf7854bcba' %}
+    {% set saveSleepMediaId = '018fe2c493fb7537b0d6aad0a4b1ec1e' %}
+    {% set buyAtProducerId = '0192231e30857afeb7b55775e29b8bfc' %}
+    {% set designedLoveId = '0192231e307d7b33ac20f3dd70f891a4' %}
+
+    {# initial ID array #}
+    {% set pictogramIds = [heartMediaId, nachhaltigMediaId, mixMatchMediaId, saveSleepMediaId, buyAtProducerId, designedLoveId] %}
+
+    {# do a single fetch from database #}
+    {% set mediaCollection = searchMedia(pictogramIds, context.context) %}
+
+    {% set careInstructions = product.sortedProperties.filterByProperty('id', '77ac5cd3d5004fe9a436c770e7ab417a').first() %}
+    {% set certificates = product.sortedProperties.filterByProperty('id', '095e82894d2145599e6319ce0ad7d408').first() %}
+
+    {% set heartMedia = mediaCollection.get(heartMediaId) %}
+    {% set saveSleepMedia = mediaCollection.get(saveSleepMediaId) %}
+    {% set nachhaltigMedia = mediaCollection.get(nachhaltigMediaId) %}
+    {% set mixMatchMedia = mediaCollection.get(mixMatchMediaId) %}
+    {% set buyAtProducer = mediaCollection.get(buyAtProducerId) %}
+    {% set designedLove = mediaCollection.get(designedLoveId) %}
+
+    {# preprare warnings and safety instructions #}
+    {# Alvibino #}
+    {% set warningsSafety = product.sortedProperties.filterByProperty('id', '6461a841cc074c5fb8c8ab6cdd7e706e').first() %}
+    {% if not warningsSafety %}
+        {# babywear #}
+        {% set warningsSafety = product.sortedProperties.filterByProperty('id', 'c22669ae65b7461ea2333530d431fe03').first() %}
+    {% endif %}
+    {% if not warningsSafety %}
+        {# Bettwäsche #}
+        {% set warningsSafety = product.sortedProperties.filterByProperty('id', '0faad3603cf54d7aaf09bbe7f37e429b').first() %}
+    {% endif %}
+    {% if not warningsSafety %}
+        {# Decken #}
+        {% set warningsSafety = product.sortedProperties.filterByProperty('id', '246d6d5d27c7431e8ed7b9cb06b64b0a').first() %}
+    {% endif %}
+    {% if not warningsSafety %}
+        {# kikadu #}
+        {% set warningsSafety = product.sortedProperties.filterByProperty('id', '6af888662f9c4cc99197c01d636240b1').first() %}
+    {% endif %}
+    {% if not warningsSafety %}
+        {# Krabbeldecke #}
+        {% set warningsSafety = product.sortedProperties.filterByProperty('id', '77c08778dc2e4ca78acfb6a0a77d6de3').first() %}
+    {% endif %}
+    {% if not warningsSafety %}
+        {# Matratzen #}
+        {% set warningsSafety = product.sortedProperties.filterByProperty('id', 'e43df3503fa443f2826f1dc2dfd9f478').first() %}
+    {% endif %}
+    {% if not warningsSafety %}
+        {# Nestchen #}
+        {% set warningsSafety = product.sortedProperties.filterByProperty('id', '04367825dd674d1da3d8a178588909ad').first() %}
+    {% endif %}
+    {% if not warningsSafety %}
+        {# Schlafsäcke und Sleep-Overalls #}
+        {% set warningsSafety = product.sortedProperties.filterByProperty('id', '250f0b3568e8476e91349e1d216d0887').first() %}
+    {% endif %}
+    {% if not warningsSafety %}
+        {# Schlummer-Lounge  #}
+        {% set warningsSafety = product.sortedProperties.filterByProperty('id', 'cd0fa4863d3e42f88ef82ebe313c1c05').first() %}
+    {% endif %}
+    {% if not warningsSafety %}
+        {# Schlummer-Nestchen #}
+        {% set warningsSafety = product.sortedProperties.filterByProperty('id', '7d4873c7135e40f2974cb5aaaf1fb8dd').first() %}
+    {% endif %}
+    {% if not warningsSafety %}
+        {# Spannbettlaken  #}
+        {% set warningsSafety = product.sortedProperties.filterByProperty('id', 'fef3d8effe8a425e9f3df176f85397c1').first() %}
+    {% endif %}
+
+
+    {% if element.data.product %}
+
+        <div class="product-detail-tabs border-alvi break-out cms-element-{{ element.type }}{% if config.alignment.value %} has-vertical-alignment{% endif %}">
+            {% if config.alignment.value %}
+            <div class="cms-element-alignment{% if config.alignment.value == " center" %} align-self-center{% elseif config.alignment.value == " flex-end" %} align-self-end{% else %} align-self-start{% endif %}">
+                {% endif %}
+                <div class="card card-tabs py-5">
+                    <div class="d-flex justify-content-center">
+                        {% block element_product_description_reviews_tabs_navigation %}
+                            <div class="accordion" id="product-detail-tabs">
+                                {% block element_product_description_reviews_tabs_navigation_description %}
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header" id="{{ descriptionTabId }}">
+                                            <button class="accordion-button {% if (ratingSuccess != 1) and (ratingSuccess != -1) %}active{% endif %} product-detail-tab-navigation-link description-tab"
+                                                    type="button" data-bs-toggle="collapse"
+                                                    data-bs-target="{{ descriptionTabHref }}" aria-expanded="true"
+                                                    aria-controls="{{ descriptionTabContent }}">
+                                                {% if "Schlafsäcke" in page.header.navigation.active.breadcrumb %}
+                                                    <span>{{ "detail.altTabsDescription"|trans|sw_sanitize }}</span>
+                                                {% else %}
+                                                    <span>{{ "detail.tabsDescription"|trans|sw_sanitize }}</span>
+                                                {% endif %}
+                                            </button>
+                                        </h2>
+                                        <div id="{{ descriptionTabContent }}"
+                                             class="accordion-collapse collapse {% if (ratingSuccess != 1) and (ratingSuccess != -1) %}show{% endif %}"
+                                             aria-labelledby="{{ descriptionTabId }}"
+                                             data-bs-parent="#product-detail-tabs">
+                                            <div class="accordion-body">
+                                                {% sw_include '@Storefront/storefront/component/product/description.html.twig' with {
+                                                    product: element.data.product,
+                                                } %}
+
+                                                {% if careInstructions %}
+                                                    <h2>Pflegehinweise</h2>{# TRANSLATE #}
+                                                    <div class="detail-care-instructions">
+                                                        {% for option in careInstructions.options %}
+                                                            <div class="d-flex align-items-center">
+                                                                <div class="care-icon" aria-hidden="true">
+                                                                    {% sw_thumbnails 'design-preview-thumbnail' with {
+                                                                        media: option.media,
+                                                                        sizes: {
+                                                                            default: '30px'
+                                                                        },
+                                                                        attributes: {
+                                                                            width: 30,
+                                                                            height: 30,
+                                                                            alt: option.translated.name|e
+                                                                        }
+                                                                    } %}
+                                                                </div>
+                                                                <span>{{ option.translated.name|e }}</span>
+                                                            </div>
+                                                        {% endfor %}
+                                                    </div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endblock %}
+
+                                {% block element_product_description_reviews_tabs_navigation_review %}
+                                    {% if config('core.listing.showReview') %}
+                                        <div class="accordion-item">
+                                            <h2 class="accordion-header" id="{{ reviewTabId }}">
+                                                <button class="accordion-button {% if (ratingSuccess == 1) or (ratingSuccess == -1) %}active{% endif %} product-detail-tab-navigation-link review-tab"
+                                                        type="button" data-bs-toggle="collapse"
+                                                        data-bs-target="{{ reviewTabHref }}" aria-expanded="true"
+                                                        aria-controls="{{ reviewTabContent }}">
+                                                    {{ "detail.tabsReview"|trans|sw_sanitize }}
+                                                </button>
+                                            </h2>
+                                            <div id="{{ reviewTabContent }}"
+                                                 class="accordion-collapse collapse {% if (ratingSuccess == 1) or (ratingSuccess == -1) %}show{% endif %}"
+                                                 aria-labelledby="{{ reviewTabId }}"
+                                                 data-bs-parent="#product-detail-tabs">
+                                                <div class="accordion-body">
+                                                    {% sw_include '@Storefront/storefront/component/review/review.html.twig' with {
+                                                        reviews: element.data.reviews,
+                                                        product: element.data.product
+                                                    } %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {% endif %}
+                                {% endblock %}
+
+                                {% if product_tab1_label %}
+                                    {% sw_include '@Storefront/storefront/element/cms-element-product-custom-tab.html.twig' with {
+                                        product: element.data.product,
+                                        tab: 'tab1'
+                                    } %}
+                                {% endif %}
+
+
+                                {% if product_tab2_label %}
+                                    {% sw_include '@Storefront/storefront/element/cms-element-product-custom-tab.html.twig' with {
+                                        product: element.data.product,
+                                        tab: 'tab2'
+                                    } %}
+                                {% endif %}
+
+                                {% if product_tab3_label %}
+                                    {% sw_include '@Storefront/storefront/element/cms-element-product-custom-tab.html.twig' with {
+                                        product: element.data.product,
+                                        tab: 'tab3'
+                                    } %}
+                                {% endif %}
+
+                                {% if product.manufacturer and product.manufacturer.translated.description %}
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header" id="manufacturer-notice-trigger">
+                                            <button class="accordion-button product-detail-tab-navigation-link manufacturer-notice-tab"
+                                                    type="button" data-bs-toggle="collapse"
+                                                    data-bs-target="#manufacturer-notice-content" aria-expanded="true"
+                                                    aria-controls="manufacturer-notice-content">
+                                                {{ "detail.tabsManufacturerNotice"|trans|sw_sanitize }}
+                                            </button>
+                                        </h2>
+                                        <div id="manufacturer-notice-content"
+                                             class="accordion-collapse collapse"
+                                             aria-labelledby="{{ product.manufacturer.translated.name|replace({' ':''}) }}"
+                                             data-bs-parent="#product-detail-tabs">
+                                            <div class="accordion-body">
+                                                {{ product.manufacturer.translated.description|raw }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endif %}
+
+                                {% if warningsSafety %}
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header" id="warningsafety-notice-trigger">
+                                            <button class="accordion-button product-detail-tab-navigation-link warningsafety-notice-tab"
+                                                    type="button" data-bs-toggle="collapse"
+                                                    data-bs-target="#warningsafety-notice-content" aria-expanded="true"
+                                                    aria-controls="warningsafety-notice-content">
+                                                {{ "detail.tabsWarningsafetyNotice"|trans|sw_sanitize }}
+                                            </button>
+                                        </h2>
+                                        <div id="warningsafety-notice-content"
+                                             class="accordion-collapse collapse"
+                                             aria-labelledby="{{ "detail.tabsWarningsafetyNotice"|trans|sw_sanitize }}"
+                                             data-bs-parent="#product-detail-tabs">
+                                            <div class="accordion-body">
+                                                <ul class="detail-care-instructions">
+                                                    {% for option in warningsSafety.options %}
+                                                        <li class="align-items-center">
+                                                            <span>{{ option.translated.name|e }}</span>
+                                                        </li>
+                                                    {% endfor %}
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endif %}
+
+                            </div>
+                        {% endblock %}
+                    </div>
+                    <div class="d-flex justify-content-center gap-md-5 mt-5 mx-3 flex-wrap flex-column flex-md-row align-items-center">
+                        {% block element_product_infos %}
+                            <div id="product-info-wrapper"
+                                 class="d-none d-md-flex gap-5 mt-5 mt-md-0 flex-wrap flex-column flex-md-row justify-content-center align-items-center mb-5 mb-md-0">
+                                <div class="d-flex align-items-center gap-3 product-info-container">
+                                    <div>
+                                        {% sw_thumbnails 'alpha-usp-image' with {
+                                            media: buyAtProducer,
+                                            sizes: {
+                                                'default': '200px'
+                                            },
+                                            attributes: {
+                                                'alt': 'usp.text-1'|trans|sw_sanitize,
+                                            }
+                                        } %}
+                                    </div>
+                                    <div>
+                                        {{ 'usp.text-1'|trans|sw_sanitize }}
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center gap-3 product-info-container">
+                                    <div>
+                                        {% sw_thumbnails 'alpha-usp-image' with {
+                                            media: designedLove,
+                                            sizes: {
+                                                'default': '200px'
+                                            },
+                                            attributes: {
+                                                'alt': 'usp.text-2'|trans|sw_sanitize,
+                                            }
+                                        } %}
+                                    </div>
+                                    <div>
+                                        {{ 'usp.text-2'|trans|sw_sanitize }}
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center gap-3 product-info-container">
+                                    <div>
+                                        {% sw_thumbnails 'alpha-usp-image' with {
+                                            media: saveSleepMedia,
+                                            sizes: {
+                                                'default': '200px'
+                                            },
+                                            attributes: {
+                                                'alt': 'usp.text-3'|trans|sw_sanitize,
+                                            }
+                                        } %}
+                                    </div>
+                                    <div>
+                                        {{ 'usp.text-3'|trans|sw_sanitize }}
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center gap-3 product-info-container">
+                                    <div>
+                                        {% sw_thumbnails 'alpha-usp-image' with {
+                                            media: nachhaltigMedia,
+                                            sizes: {
+                                                'default': '200px'
+                                            },
+                                            attributes: {
+                                                'alt': 'usp.text-4'|trans|sw_sanitize,
+                                            }
+                                        } %}
+                                    </div>
+                                    <div>
+                                        {{ 'usp.text-4'|trans|sw_sanitize }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="product-detail-description-and-review-arrow-icon"
+                                 class="d-md-none arrow-icon d-flex align-items-center">
+                                <span>{{ 'general.more'|trans|sw_sanitize }}</span> <img id="arrow-icon-img"
+                                                                                         src="{{ asset('bundles/alvitheme/arrowdown.svg', 'asset') }}"
+                                                                                         alt="Expand/Collapse"
+                                                                                         height="10px">
+                            </div>
+                        {% endblock %}
+                    </div>
+                </div>
+                {% if config.verticalAlign.value %}
+            </div>
+            {% endif %}
+        </div>
+        {% if certificates %}
+            <div class="slider-border-container border-alvi break-out bg-primary">
+                <h3>Unabhängig für euch getestet und Nachhaltig produziert</h3>
+                <div class="cms-section-default boxed alpha-horizontal-slider-container"
+                     data-horizontal-scroller>
+                    <div class="badges-list alpha-slider-elements">
+                        {% for option in certificates.options %}
+                            <div class="image-slider-item img-container">
+                                {% sw_thumbnails 'design-preview-thumbnail' with {
+                                    media: option.media,
+                                    sizes: {
+                                        default: '200px'
+                                    },
+                                    attributes: {
+                                        alt: option.translated.name|e
+                                    }
+                                } %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <div class="product-slider-controls-container">
+                        <div class="base-slider-controls">
+                            {% block alpha_horizontal_slider_controls_items %}
+                                <button
+                                        class="alpha-slider-prev base-slider-controls-prev product-slider-controls-prev">
+                                    {% block alpha_horizontal_slider_controls_items_prev_icon %}
+                                        {% sw_icon 'left-arrow' style{
+                                            'namespace': 'AlviTheme'
+                                        } %}
+                                    {% endblock %}
+                                </button>
+                                <button
+                                        class="alpha-slider-next base-slider-controls-next product-slider-controls-next">
+                                    {% block alpha_horizontal_slider_controls_items_next_icon %}
+                                        {% sw_icon 'right-arrow' style{
+                                            'namespace': 'AlviTheme'
+                                        } %}
+                                    {% endblock %}
+                                </button>
+                            {% endblock %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,32 @@
+{% sw_extends '@Storefront/storefront/component/product/listing.html.twig' %}
+
+{% block element_product_listing_col %}
+	{% for product in searchResult %}
+		<div class="cms-listing-col {{ listingColumns }}">
+			{% block element_product_listing_box %}
+				{% sw_include '@Storefront/storefront/component/product/card/box.html.twig' with {
+                                                layout: boxLayout,
+                                                displayMode: displayMode
+                                            } %}
+			{% endblock %}
+		</div>
+{#		{% if loop.index is divisible by(3) %}#}
+{#			<div class="cms-listing-col {{ listingColumns }} advertisement-container">#}
+{#				{% sw_include '@Storefront/storefront/component/product/card/advertisement-box.html.twig' %}#}
+{#			</div>#}
+{#		{% endif %}#}
+	{% endfor %}
+{% endblock %}
+
+
+{% block element_product_listing_wrapper_content %}
+	<div class="cms-element-product-listing">
+		{{ block('element_product_listing_row') }}
+
+		<div class="d-flex justify-content-center">
+			{% if searchResult.total > searchResult.limit %}
+				{{ block('element_product_listing_pagination_nav_bottom') }}
+			{% endif %}
+		</div>
+	</div>
+{% endblock %}

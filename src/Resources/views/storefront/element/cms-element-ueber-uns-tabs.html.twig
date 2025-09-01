@@ -1,0 +1,38 @@
+{% block element_ueber_uns_tabs %}
+    {% set config = element.fieldConfig.elements %}
+
+    <div class="cms-element-{{ element.type }}">
+        <div class="about-us-tab-navigation">
+            <ul class="nav nav-tabs about-us-navigation-list"
+                id="product-detail-tabs"
+                role="tablist">
+                {% for page in element.data %}
+                    <li class="nav-item">
+                        <a class="nav-link about-us-tab-navigation-link {{ page.name }}-tab {% if loop.index0 == 0 %}active{% endif %}"
+                           id="{{ "tab" ~ page.id }}"
+                           data-bs-toggle="tab"
+                           data-off-canvas-tabs="true"
+                           href="{{ "#tab" ~ page.id ~"-pane" }}"
+                           role="tab"
+                           aria-controls="{{ "tab" ~ page.id ~"-pane" }}"
+                           aria-selected="true">
+                            <span>{{ page.name }}</span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="tab-content">
+            {% for page in element.data %}
+                <div class="tab-pane fade {% if loop.index0 == 0 %}active show{% endif %}"
+                     id="{{ "tab" ~ page.id ~"-pane" }}"
+                     role="tabpanel"
+                     aria-labelledby="{{ "tab" ~ page.id }}">
+                    {% sw_include '@Storefront/storefront/page/content/detail.html.twig' ignore missing with{
+                        cmsPage: page
+                    } only %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
